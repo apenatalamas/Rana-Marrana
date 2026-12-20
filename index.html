@@ -784,7 +784,7 @@ async function finalScreen() {
 function startGame(players) {
   U.G = newGame(players); U.sel.clear(); U.stage = {};
   U.viewer = passMode() ? null : homeSeat();
-  $('setup').classList.add('hidden'); $('game').classList.remove('hidden');
+  $('setup').classList.add('hidden'); $('lobby').classList.add('hidden'); $('game').classList.remove('hidden');
   advance();
 }
 function toSetup() { U.G = null; U.lobby = null; $('lobby').classList.add('hidden'); $('game').classList.add('hidden'); $('setup').classList.remove('hidden'); renderSetup(); }
