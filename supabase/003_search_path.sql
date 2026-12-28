@@ -1,0 +1,1 @@
+-- search_path pinned on tier_for, require_user, tier_rank, add_award (applied 2026-12-27)

@@ -57,6 +57,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <div class="fan" id="fan"></div><small id="motto"></small>
   </div>
   <div class="form">
+    <div id="acct" class="acct hidden" aria-live="polite"></div>
     <div class="row" style="justify-content:space-between"><h2 id="tPlayers"></h2><div class="lang" id="langS"></div></div>
     <div id="plist"></div>
     <div class="opts">
@@ -113,6 +114,45 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .card.new::after{content:'';position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#ffd84d;border:2px solid #17140f;z-index:2}
 .mini{--w:38px}
 .mini .rk{gap:0}
+</style>
+<style>
+.acct{background:var(--deep);border:1px solid #d9b76540;border-radius:16px;padding:12px 14px;margin-bottom:16px}
+.acct p{margin:0 0 8px;color:var(--soft);font-size:16px}.acct .opts{margin:6px 0 0}
+.who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px}.who b{font-size:20px}
+.lotus{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:#f0d68e}.lotus.big{font-size:22px;margin:0 0 6px}
+.lt{width:1.15em;height:1.15em;flex:none;color:#f0d68e}
+.tier{font-size:13px;font-weight:800;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.t-star{border:1.5px solid #c9a24a;color:#f0d68e}.t-pro{background:#c9a24a;color:#1a140a}.t-legend{background:#121212;color:#f0d68e;border:1.5px solid #f0d68e}
+.legend{font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;background:linear-gradient(#2a2108,#121212);color:#f0d68e;border:1px solid #c9a24a;white-space:nowrap}
+.box h3{font-size:20px;margin:16px 0 6px;color:var(--ink)}.box h4{margin:0 0 6px}
+.plist{list-style:none;padding:0;margin:0}.plist li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--felt);border-radius:10px;padding:8px 10px;margin-bottom:6px;min-height:48px}
+.plist li b{flex:1 1 120px}.dim{color:var(--soft);font-size:14px}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.item{display:flex;gap:10px;align-items:center;background:var(--felt);border-radius:12px;padding:8px}.item b{display:block;font-size:15px;margin-bottom:4px}
+.prev{flex:none;width:44px;height:62px;border-radius:6px;overflow:hidden}.prev svg{width:100%;height:100%;display:block}.prev.tbl{width:62px;height:44px;border:1px solid #c9a24a66}
+.btn.sm .lt{width:1em;height:1em;vertical-align:-2px;margin-right:3px}
+.editor{background:var(--felt);border-radius:12px;padding:10px;margin-top:8px}.sw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.swb{width:36px;height:36px;border-radius:8px;border:2px solid #ffffff33}.swb.on{border-color:var(--lime);outline:2px solid var(--lime)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.stat{background:var(--felt);border-radius:10px;padding:8px 10px}
+.stat span{display:block;font-size:13px;color:var(--soft)}.stat b{font-size:22px}
+.awards{display:flex;gap:6px;align-items:center;font-weight:800;color:#f0d68e;min-height:1.4em}
+.mb{display:inline-block;width:18px;height:25px;border-radius:3px;overflow:hidden;margin-left:auto;flex:none}.mb svg{width:100%;height:100%;display:block}
+.table.pondstyle{background-image:radial-gradient(circle at 18% 30%,#2e8a4e55 0 22px,transparent 23px),radial-gradient(circle at 80% 70%,#2e8a4e44 0 30px,transparent 31px)!important}
+.table.goldstyle{box-shadow:inset 0 0 0 1px #c9a24a55}
+.table{position:relative}#tableText{position:absolute;right:14px;bottom:8px;font-family:'Bodoni Moda',Georgia,serif;font-size:15px;letter-spacing:2px;color:#c9a24acc;pointer-events:none}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.fxw{position:absolute;inset:0;display:grid;place-items:center}
+.fxw .fly{position:absolute;left:50%;top:45%;width:26px;height:26px;animation:fxfly 1.4s ease-out forwards}.fxw .fly svg{width:100%;height:100%}
+@keyframes fxfly{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1);opacity:0}}
+.fxw .ring{position:absolute;left:50%;top:45%;width:80px;height:80px;margin:-40px;border:3px solid #e2c27a;border-radius:50%;animation:fxring 1.4s ease-out forwards}
+.fx-buy-ripple>.lt{position:absolute;left:50%;top:45%;width:64px;height:64px;margin:-32px;animation:fxpop 1.4s ease-out forwards}
+@keyframes fxring{from{transform:scale(.3);opacity:1}to{transform:scale(4);opacity:0}}
+@keyframes fxpop{0%{transform:scale(.3);opacity:0}30%{transform:scale(1.2);opacity:1}100%{transform:scale(1);opacity:0}}
+.fxw .drop{position:absolute;top:-40px;width:30px;height:30px;animation:fxdrop 1.7s ease-in forwards}.fxw .drop .lt{width:100%;height:100%}
+@keyframes fxdrop{to{transform:translateY(110vh) rotate(160deg);opacity:.2}}
+.fxw .burst{position:absolute;width:0;height:0;animation:fxburst 1.3s ease-out forwards;opacity:0}
+.fxw .burst b{position:absolute;left:-1.5px;top:-60px;width:3px;height:56px;background:linear-gradient(#f0d68e,transparent);transform-origin:1.5px 60px}
+@keyframes fxburst{0%{opacity:0;transform:scale(.2)}20%{opacity:1}100%{opacity:0;transform:scale(1.3)}}
 </style>
 <section id="game" class="hidden">
   <div class="top">
@@ -199,6 +239,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <div class="ov hidden" id="ov"><div class="box" id="box"></div></div>
 <div class="notice hidden" id="notice" role="dialog" aria-live="assertive"></div>
 <div class="toast hidden" id="toast"></div>
+<div id="fx" aria-hidden="true"></div>
 
 <script>
 // ===== FROSK ENGINE =====
@@ -213,10 +254,19 @@ const START_CHIPS = 12, WIN_BONUS = 50, CHIP_VALUE = 50, TURN_CAP = 600;
 function val(c) { return c.r === 0 ? 50 : c.r === 1 ? 20 : c.r <= 7 ? 5 : 10; }
 function sum(cs) { return cs.reduce((a, c) => a + val(c), 0); }
 function minCards(round) { const [t, q] = GOALS[round]; return 3 * t + 4 * q; }
-function shuffle(a) {
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+// Seeded random numbers (mulberry32), so the server can replay a game from its seed and its move log.
+function rnd(G) {
+  if (G.rs === undefined) return Math.random();
+  let t = (G.rs = (G.rs + 0x6D2B79F5) >>> 0);
+  t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+function shuffle(a, G) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd(G) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
+// Every successful move is recorded: [code, seat, ...args]
+function rec(G, a) { if (G.acts) G.acts.push(a); }
 function newDeck(G) {
   const d = [];
   for (let s = 0; s < 4; s++) for (let r = 1; r <= 13; r++) d.push({ id: G.nid++, r, s });
@@ -226,15 +276,17 @@ function newDeck(G) {
 const ok = () => ({ ok: true });
 const err = e => ({ ok: false, err: e });
 const nx = (G, i) => (i + 1) % G.players.length;
-function log(G, k, a) { G.log.push([k, a || {}]); if (G.log.length > 60) G.log.shift(); }
+function log(G, k, a) { G.log.push([k, a || {}]); G.logN = (G.logN || 0) + 1; if (G.log.length > 60) G.log.shift(); }
 const cc = c => ({ r: c.r, s: c.s });
 
-function newGame(players) {
+function newGame(players, seed) {
   const G = {
-    players: players.map(p => ({ name: p.name, ai: !!p.ai, net: !!p.net, cid: p.cid || null, chips: START_CHIPS, score: 0, hand: [], melds: [], extras: [], down: false, won: 0, hist: [] })),
-    round: 0, dealer: Math.floor(Math.random() * players.length), cur: 0, phase: 'draw',
-    stock: [], discard: [], decks: 0, nid: 1, log: [], turns: 0, result: null
+    players: players.map(p => ({ name: p.name, ai: !!p.ai, net: !!p.net, cid: p.cid || null, uid: p.uid || null, chips: START_CHIPS, score: 0, hand: [], melds: [], extras: [], down: false, won: 0, hist: [], boughtChip: 0, st: { on: 0, off: 0, mim: 0 } })),
+    round: 0, dealer: 0, cur: 0, phase: 'draw',
+    stock: [], discard: [], decks: 0, nid: 1, log: [], turns: 0, result: null,
+    rs: (seed >>> 0) || ((Math.random() * 4294967295) >>> 0), seed: seed || null, acts: []
   };
+  G.dealer = Math.floor(rnd(G) * players.length);
   startRound(G);
   return G;
 }
@@ -242,7 +294,7 @@ function newGame(players) {
 function startRound(G) {
   for (const p of G.players) { p.hand = []; p.melds = []; p.extras = []; p.down = false; }
   G.stock = []; for (let i = 0; i < START_DECKS; i++) G.stock.push(...newDeck(G));
-  shuffle(G.stock); G.decks = START_DECKS; G.discard = []; G.turns = 0; G.result = null; resetTurn(G);
+  shuffle(G.stock, G); G.decks = START_DECKS; G.discard = []; G.turns = 0; G.result = null; resetTurn(G);
   const n = DEAL[G.round], d = G.players[G.dealer];
   log(G, 'roundStart', { r: G.round + 1, p: G.dealer });
   // The cut: every joker exposed goes to the dealer
@@ -259,8 +311,8 @@ function startRound(G) {
 
 function drawOne(G) {
   if (!G.stock.length) {
-    if (G.decks < MAX_DECKS) { G.stock = shuffle(newDeck(G)); G.decks++; log(G, 'deckAdded', { n: G.decks }); }
-    else if (G.discard.length > 1) { const top = G.discard.pop(); G.stock = shuffle(G.discard); G.discard = [top]; log(G, 'reshuffle'); }
+    if (G.decks < MAX_DECKS) { G.stock = shuffle(newDeck(G), G); G.decks++; log(G, 'deckAdded', { n: G.decks }); }
+    else if (G.discard.length > 1) { const top = G.discard.pop(); G.stock = shuffle(G.discard, G); G.discard = [top]; log(G, 'reshuffle'); }
     else return null;
   }
   return G.stock.pop();
@@ -278,7 +330,7 @@ function takeFaceUp(G, p) {
   if (G.players[p].down) return err('deckOnly');
   if (G.upLocked) return err('upGone');
   const c = G.discard.pop(); G.players[p].hand.push(c); G.phase = 'play'; G.fresh[p] = [c.id];
-  log(G, 'tookUp', { p, c: cc(c) }); return ok();
+  log(G, 'tookUp', { p, c: cc(c) }); rec(G, ['u', p]); return ok();
 }
 function buyOnTurn(G, p) {
   const P = G.players[p];
@@ -288,7 +340,7 @@ function buyOnTurn(G, p) {
   if (G.bought) return err('oneBuy');
   if (P.chips < 1) return err('noChips');
   const c = G.discard.pop(); P.chips--; P.hand.push(c); G.fresh[p] = [c.id, ...drawN(G, p, 4)]; G.phase = 'play'; G.bought = true;
-  log(G, 'boughtTurn', { p, c: cc(c) }); return ok();
+  P.st.on++; log(G, 'boughtTurn', { p, c: cc(c) }); rec(G, ['bt', p]); return ok();
 }
 // Out-of-turn buying is open from the moment the current player draws from the pile until they discard.
 // Players who may buy out of turn, in turn order after the current player
@@ -300,11 +352,12 @@ function buyOffTurn(G, b) {
   if (P.chips < 1) return err('noChips');
   const c = G.discard.pop(); P.chips--; P.hand.push(c); G.fresh[b] = [c.id, ...drawN(G, b, 3)]; G.bought = true;
   if (G.phase === 'draw') G.upLocked = true;
-  log(G, 'boughtOff', { p: b, c: cc(c) }); return ok();
+  P.st.off++; log(G, 'boughtOff', { p: b, c: cc(c) }); rec(G, ['bo', b]); return ok();
 }
 function drawPile(G, p) {
   if (!canAct(G, p, 'draw')) return err('notNow');
   const c = drawOne(G);
+  rec(G, ['p', p]);
   if (!c) { endRound(G, -1); return ok(); }
   G.players[p].hand.push(c); G.phase = 'play'; G.drewPile = true; G.fresh[p] = [c.id];
   log(G, 'drewPile', { p }); return ok();
@@ -338,7 +391,8 @@ function layDown(G, p, groups) {
   for (let i = 0; i < Q; i++) if (gs[i].cards.length < 4) return err('needFour');
   P.melds = gs.map((g, i) => ({ t: i < Q ? 4 : 3, r: g.r, cards: g.cards }));
   P.hand = P.hand.filter(c => !used.has(c.id)); P.down = true;
-  log(G, 'laidDown', { p });
+  P.st.mim += gs.reduce((a, g) => a + g.cards.filter(c => c.r === 0).length, 0);
+  log(G, 'laidDown', { p }); rec(G, ['ld', p, groups.map(g => [...g])]);
   checkOut(G, p); return ok();
 }
 // Can player p put card c on meld t = {p: owner, m: index}? Returns null if yes, else error key.
@@ -359,7 +413,8 @@ function layOff(G, p, id, t) {
   const e = layOffError(G, p, c, t); if (e) return err(e);
   P.hand = P.hand.filter(x => x !== c);
   if (t.p === p) P.melds[t.m].cards.push(c); else P.extras.push({ c, on: t.p });
-  log(G, 'laidOff', { p, c: cc(c), on: t.p });
+  if (c.r === 0) P.st.mim++;
+  log(G, 'laidOff', { p, c: cc(c), on: t.p }); rec(G, ['lo', p, id, t.p, t.m]);
   checkOut(G, p); return ok();
 }
 function discardCard(G, p, id) {
@@ -367,7 +422,7 @@ function discardCard(G, p, id) {
   const P = G.players[p], c = P.hand.find(x => x.id === id);
   if (!c) return err('pickOne');
   P.hand = P.hand.filter(x => x !== c); G.discard.push(c); resetTurn(G);
-  log(G, 'discarded', { p, c: cc(c) });
+  log(G, 'discarded', { p, c: cc(c) }); rec(G, ['d', p, id]);
   if (!P.hand.length) { endRound(G, p); return ok(); }
   G.turns++;
   if (G.turns >= TURN_CAP) { endRound(G, -1); return ok(); }
@@ -387,13 +442,45 @@ function endRound(G, w) {
   log(G, w >= 0 ? 'wonRound' : 'noWinner', { p: w });
 }
 function nextRound(G) {
+  if (G.phase !== 'roundEnd') return;
+  rec(G, ['n']);
   if (G.round >= GOALS.length - 1) { G.phase = 'gameEnd'; return; }
   G.round++; G.dealer = nx(G, G.dealer); startRound(G);
 }
-// Final ranking: points + 50 per chip; ties go to more chips, then more rounds won
+// One chip per player per game can be bought with Lotus (casual tables). It can be played,
+// but a bought chip never counts toward the end-of-game chip bonus.
+function buyChip(G, p) {
+  const P = G.players[p];
+  if (!P || P.ai || P.boughtChip) return err('oneChip');
+  if (G.phase !== 'draw' && G.phase !== 'play') return err('notNow');
+  P.chips++; P.boughtChip = 1;
+  log(G, 'boughtChip', { p }); rec(G, ['c', p]); return ok();
+}
+const bonusChips = P => Math.max(0, P.chips - (P.boughtChip || 0));
+// Final ranking: points + 50 per chip (bought chip excluded); ties go to more chips, then more rounds won
 function standings(G) {
-  return G.players.map((P, i) => ({ i, name: P.name, score: P.score, chips: P.chips, chipPts: P.chips * CHIP_VALUE, total: P.score + P.chips * CHIP_VALUE, won: P.won }))
+  return G.players.map((P, i) => ({ i, name: P.name, score: P.score, chips: bonusChips(P), chipPts: bonusChips(P) * CHIP_VALUE, total: P.score + bonusChips(P) * CHIP_VALUE, won: P.won }))
     .sort((a, b) => b.total - a.total || b.chips - a.chips || b.won - a.won);
+}
+
+// Replays a recorded game from its seed: used by the server to verify results.
+function applyAct(G, a) {
+  const k = a[0], p = a[1];
+  if (k === 'u') return takeFaceUp(G, p);
+  if (k === 'bt') return buyOnTurn(G, p);
+  if (k === 'bo') return buyOffTurn(G, p);
+  if (k === 'p') return drawPile(G, p);
+  if (k === 'ld') return Array.isArray(a[2]) && a[2].every(Array.isArray) ? layDown(G, p, a[2]) : err('badAct');
+  if (k === 'lo') return layOff(G, p, a[2], { p: a[3], m: a[4] });
+  if (k === 'd') return discardCard(G, p, a[2]);
+  if (k === 'n') { if (G.phase !== 'roundEnd') return err('notNow'); nextRound(G); return ok(); }
+  if (k === 'c') return buyChip(G, p);
+  return err('badAct');
+}
+function replay(players, seed, acts) {
+  const G = newGame(players, seed);
+  for (let i = 0; i < acts.length; i++) { const r = applyAct(G, acts[i]); if (!r.ok) throw new Error('move ' + i + ': ' + r.err); }
+  return G;
 }
 
 // ===== AI =====
@@ -488,7 +575,7 @@ const AI = {
   }
 };
 
-if (typeof module !== 'undefined') module.exports = { RANKS, SUITS, GOALS, DEAL, val, sum, minCards, newGame, nextRound, takeFaceUp, buyOnTurn, buyOrder, buyOffTurn, drawPile, layDown, layOff, layOffError, discardCard, standings, faceUp, buyAvailable, AI, START_DECKS, MAX_DECKS, JOKERS_PER_DECK };
+if (typeof module !== 'undefined') module.exports = { RANKS, SUITS, GOALS, DEAL, val, sum, minCards, newGame, nextRound, takeFaceUp, buyOnTurn, buyOrder, buyOffTurn, drawPile, layDown, layOff, layOffError, discardCard, standings, faceUp, buyAvailable, buyChip, replay, applyAct, AI, START_DECKS, MAX_DECKS, JOKERS_PER_DECK };
 
 </script>
 <script>
@@ -504,7 +591,7 @@ const TX = {
   l2:{roundStart:'Round {r}: you deal',wonRound:'You won the round.'},you2:{hWait:'You are playing.',wins:'You win the game.'},
   online:'Play online',onHint:'Each player on their own phone or computer. One player creates a table and shares the link.',yourName:'Your name',create:'Create a table',join:'Join',codePh:'Table code',lobbyT:'Online table',shareHint:'Send this link or code to the other players. Fill empty seats with computer players if you like.',copy:'Copy link',copied:'Link copied',addAI:'Add computer player',waitHost:'Waiting for {p} to start the game.',startOn:'Start game',leave:'Leave table',host:'Host',connecting:'Connecting…',netFail:'Couldn’t connect. Check your internet and try again.',noTable:'No open table with that code.',full:'That table is full or already playing.',hostLeft:'The host left the table.',needName:'Type your name first.',
   rulesT:'How to play Frosk',
-  rulesL:['Controls: double-tap the pile or the face-up card to draw, and double-tap a card in your hand to discard it. The cards you just got glow.','2–8 players, or solo against the computer. The game starts with 4 decks; up to 2 more are added if the pile runs out.','The deck: four frog families (lily pads, drops, flies and cattails). Each family has 2 to 10, a Prince, a Queen, a King and a Golden Frog. Each deck also has 3 Mimics, the wild cards. The family never matters: a set is cards of the same rank.','12 rounds, each with a fixed goal (table below). Each player gets 12 chips for the whole game.','The cut: before the deal, any Mimic exposed goes to the dealer as part of their hand. The next card after the deal starts the face-up pile.','Every turn: 1) draw: the face-up card for free, the top of the pile, or pay 1 chip for the face-up card plus 4 from the pile; 2) meld if you want; 3) discard one card (unless you just melded your last card and won).','Out of turn: anyone who hasn’t melded can ask to buy the face-up card plus 3 from the pile for 1 chip, while it’s available (before the player in turn takes it, or after they draw from the pile, until they discard). The player in turn always has first right to take it. Then players next in turn order are asked, in order. If all pass, the player who asked buys it. Only one purchase per turn.','Laying down: organize your hand into groups by rank as you go. On your turn, lay down exactly the round’s goal, all at once. A set is one rank with at least 2 cards that are not Mimics and can hold more than 3 or 4 cards. Two sets may share a rank.','Once you’ve melded, you can only draw from the pile: no face-up card and no buying. Add cards to your own sets. A card of a rank you don’t have can go beside another player’s set of that rank; it stays in your area and counts for you. Mimics only go on your own sets.','Win the round by getting rid of your last card: discard it, or meld it on a set following the rules above.','Scoring: the round winner scores their table cards + 50. Everyone else scores table cards minus cards in hand. Golden Frog = 20; 2 to 7 = 5; 8, 9, 10, Prince, Queen and King = 10; Mimic = 50.','After 12 rounds, the highest total wins. Each leftover chip is worth 50. Ties go to more chips, then more rounds won.'],
+  rulesL:['Controls: double-tap the pile or the face-up card to draw, and double-tap a card in your hand to discard it. The cards you just got glow.','2–8 players, or solo against the computer. The game starts with 4 decks; up to 2 more are added if the pile runs out.','The deck: four frog families (lily pads, drops, flies and cattails). Each family has 2 to 10, a Prince, a Queen, a King and a Golden Frog. Each deck also has 3 Mimics, the wild cards. The family never matters: a set is cards of the same rank.','12 rounds, each with a fixed goal (table below). Each player gets 12 chips for the whole game.','The cut: before the deal, any Mimic exposed goes to the dealer as part of their hand. The next card after the deal starts the face-up pile.','Every turn: 1) draw: the face-up card for free, the top of the pile, or pay 1 chip for the face-up card plus 4 from the pile; 2) meld if you want; 3) discard one card (unless you just melded your last card and won).','Out of turn: anyone who hasn’t melded can ask to buy the face-up card plus 3 from the pile for 1 chip, while it’s available (before the player in turn takes it, or after they draw from the pile, until they discard). The player in turn always has first right to take it. Then players next in turn order are asked, in order. If all pass, the player who asked buys it. Only one purchase per turn.','Laying down: organize your hand into groups by rank as you go. On your turn, lay down exactly the round’s goal, all at once. A set is one rank with at least 2 cards that are not Mimics and can hold more than 3 or 4 cards. Two sets may share a rank.','Once you’ve melded, you can only draw from the pile: no face-up card and no buying. Add cards to your own sets. A card of a rank you don’t have can go beside another player’s set of that rank; it stays in your area and counts for you. Mimics only go on your own sets.','Win the round by getting rid of your last card: discard it, or meld it on a set following the rules above.','Scoring: the round winner scores their table cards + 50. Everyone else scores table cards minus cards in hand. Golden Frog = 20; 2 to 7 = 5; 8, 9, 10, Prince, Queen and King = 10; Mimic = 50.','After 12 rounds, the highest total wins. Each leftover chip is worth 50. Ties go to more chips, then more rounds won.','Signed-in players can buy 1 extra chip per game for 100 Lotus. It can be played, but a bought chip never counts toward the end-of-game chip bonus.'],
   rcol:['Round','Cards','Goal']},
  es:{tagline:'Un juego de cartas de tercias y cuartas en 12 rondas, con fichas para comprar cartas extra.',motto:'2 a 8 jugadores · 12 rondas',players:'Jugadores',addP:'Agregar jugador',rules:'Reglas',start:'Empezar',human:'Persona',ai:'Computadora',proto:'Prototipo: solo contra la computadora, o pasando un dispositivo entre hasta 8 jugadores.',you:'Tú',player:'Jugador',round:'Ronda {r}/12',three:'tercia',threes:'tercias',four:'cuarta',quit:'Nuevo juego',pile:'Mazo · {n} · barajas {d}/6',up:'Boca arriba',cards:'{n} cartas',chips:'{n} fichas',pts:'{n} pts',nothing:'Nada bajado todavía',takeUp:'Tomar la de arriba · gratis',dblHint:'Toca dos veces para robar',curQ:'{b} quiere comprar la carta {c}. Es tu turno: ¿la tomas tú?',curQ2:'{b} quiere comprar la carta {c}. Es turno de {p}: ¿la toma?',takeIt:'Tomarla',letGo:'Dejarla',group:'Agrupar',buyTurn:'Comprar la de arriba + 4 · 1 ficha',drawPile:'Robar del mazo',makeSet:'Formar juego',layDown:'Bajar meta ({a}/{b})',clear:'Deshacer juegos',discard:'Tirar',hDraw:'Tu turno. Toca dos veces la carta boca arriba para tomarla, o el mazo para robar. También puedes comprar la de arriba más 4.',hDrawDown:'Tu turno. Ya bajaste: toca dos veces el mazo para robar.',hPlay:'Agrupa tus juegos y baja cuando coincidan con la meta. Toca dos veces una carta para tirarla.',hDown:'Toca una carta y luego un juego resaltado para colocarla. Toca dos veces una carta para tirarla.',hWait:'{p} está jugando.',hidden:'Cartas ocultas hasta tu turno.',passTo:'Pasa el dispositivo a {p}',ready:'Soy {p}, mostrar mis cartas',buyOff:'Comprar la de arriba + 3 · 1 ficha',prioQ:'{b} quiere la carta {c}. {p} tiene prioridad: ¿la compra más 3 por 1 ficha?',prioQ1:'{b} quiere la carta {c}. Tienes prioridad: ¿la compras más 3 por 1 ficha?',pass:'Paso',upOpen:'Boca arriba · en venta',resT:'Resultados de la ronda {r}',col:['Jugador','En mesa','En mano','Bono','Ronda','Total'],next:'Siguiente ronda',final:'Ver resultados finales',finT:'Resultados finales',fcol:['Jugador','Puntos','Fichas × 50','Total'],wins:'{p} gana el juego.',again:'Jugar de nuevo',newG:'Nuevo juego',close:'Cerrar',confirmQuit:'¿Salir de este juego y empezar uno nuevo?',yes:'Sí',no:'No',joker:'Mímica',brand:'Rana Marrana',cardOf:'{r} de {f}',ranks:{1:'Rana de Oro',11:'Príncipe',12:'Reina',13:'Rey'},fams:['nenúfares','gotas','moscas','tules'],dealer:'Reparte',
   e:{notNow:'Ahora no.',noChips:'No te quedan fichas.',wrongCount:'Esta ronda pide exactamente {n} juegos.',badSet:'Un juego necesita 3+ cartas del mismo número, con al menos 2 que no sean Mímica.',needFour:'{n} de tus juegos necesitan 4 cartas o más.',mustLayDown:'Primero baja tu meta.',badTarget:'No puedes colocarla ahí.',jokerOwn:'Las Mímicas solo van en tus propios juegos.',wrongRank:'Esa carta no corresponde a este juego.',useOwn:'Tienes un juego de ese número, así que la carta va en el tuyo.',pickOne:'Selecciona una carta para tirar.',deckOnly:'Ya bajaste: solo puedes robar del mazo.',upGone:'La carta de arriba ya se compró este turno. Roba del mazo.',oneBuy:'Solo una compra por turno.',groupRank:'Un grupo necesita cartas del mismo número (se permiten Mímicas).',groupMax:'Ya tienes {n} grupos, la meta de esta ronda.',keepOne:'Quédate con una carta: todo turno termina tirando.',tooMany:'Demasiados juegos para esta ronda.'},
@@ -512,11 +599,76 @@ const TX = {
   l2:{roundStart:'Ronda {r}: repartes tú',cutJoker:'Tú recibiste {n} Mímica(s) del corte',tookUp:'Tú tomaste {c}',boughtTurn:'Tú compraste {c} + 4',boughtOff:'Tú compraste {c} + 3 fuera de turno',drewPile:'Tú robaste del mazo',laidDown:'Tú bajaste tu meta',laidOff:'Tú colocaste {c}',discarded:'Tú tiraste {c}',wonRound:'Tú ganaste la ronda.'},you2:{hWait:'Tú estás jugando.',wins:'Tú ganas el juego.'},
   online:'Jugar en línea',onHint:'Cada quien en su propio teléfono o computadora. Alguien crea una mesa y comparte el enlace.',yourName:'Tu nombre',create:'Crear una mesa',join:'Entrar',codePh:'Código',lobbyT:'Mesa en línea',shareHint:'Manda este enlace o código a los demás. Si quieres, llena lugares vacíos con la computadora.',copy:'Copiar enlace',copied:'Enlace copiado',addAI:'Agregar a la computadora',waitHost:'Esperando a que {p} empiece el juego.',startOn:'Empezar',leave:'Salir de la mesa',host:'Anfitrión',connecting:'Conectando…',netFail:'No se pudo conectar. Revisa tu internet e intenta de nuevo.',noTable:'No hay una mesa abierta con ese código.',full:'Esa mesa está llena o ya está jugando.',hostLeft:'El anfitrión dejó la mesa.',needName:'Primero escribe tu nombre.',
   rulesT:'Cómo jugar Rana Marrana',
-  rulesL:['Controles: toca dos veces el mazo o la carta boca arriba para robar, y toca dos veces una carta de tu mano para tirarla. Las cartas que acabas de recibir brillan.','2 a 8 jugadores, o solo contra la computadora. El juego empieza con 4 barajas; se agregan hasta 2 más si se acaba el mazo.','La baraja: cuatro familias de ranas (nenúfares, gotas, moscas y tules). Cada familia tiene del 2 al 10, un Príncipe, una Reina, un Rey y una Rana de Oro. Cada baraja tiene además 3 Mímicas, las cartas comodín. La familia nunca importa: un juego son cartas del mismo valor.','12 rondas, cada una con una meta fija (tabla abajo). Cada jugador recibe 12 fichas para todo el juego.','El corte: antes de repartir, toda Mímica que salga al cortar es para quien reparte, como parte de su mano. La siguiente carta después del reparto empieza la pila boca arriba.','Cada turno: 1) roba: la de boca arriba gratis, la de encima del mazo, o paga 1 ficha por la de boca arriba más 4 del mazo; 2) baja si quieres; 3) tira una carta (salvo que hayas bajado tu última carta y ganado).','Fuera de turno: quien no haya bajado puede pedir comprar la carta de arriba más 3 del mazo por 1 ficha, mientras esté disponible (antes de que el jugador en turno la tome, o después de que robe del mazo, hasta que tire). El jugador en turno siempre tiene el primer derecho a tomarla. Luego se pregunta, en orden, a los siguientes en el turno. Si todos pasan, la compra quien la pidió. Solo una compra por turno.','Bajar: ve organizando tu mano en grupos por número. En tu turno, baja exactamente la meta de la ronda, toda junta. Un juego es de un mismo número con al menos 2 cartas que no sean Mímica y puede tener más de 3 o 4 cartas. Dos juegos pueden ser del mismo número.','Una vez que bajaste, solo puedes robar del mazo: ni la de boca arriba ni compras. Agrega cartas a tus juegos. Una carta de un número que no tienes puede ir junto al juego de otro jugador de ese número; queda en tu área y cuenta para ti. Las Mímicas solo van en tus propios juegos.','Ganas la ronda al deshacerte de tu última carta: tirándola, o bajándola en un juego según las reglas de arriba.','Puntos: quien gana la ronda suma sus cartas en mesa + 50. Los demás suman sus cartas en mesa menos las de su mano. Rana de Oro = 20; del 2 al 7 = 5; 8, 9, 10, Príncipe, Reina y Rey = 10; Mímica = 50.','Tras 12 rondas gana el total más alto. Cada ficha sobrante vale 50. En empate gana quien tenga más fichas, luego más rondas ganadas.'],
+  rulesL:['Controles: toca dos veces el mazo o la carta boca arriba para robar, y toca dos veces una carta de tu mano para tirarla. Las cartas que acabas de recibir brillan.','2 a 8 jugadores, o solo contra la computadora. El juego empieza con 4 barajas; se agregan hasta 2 más si se acaba el mazo.','La baraja: cuatro familias de ranas (nenúfares, gotas, moscas y tules). Cada familia tiene del 2 al 10, un Príncipe, una Reina, un Rey y una Rana de Oro. Cada baraja tiene además 3 Mímicas, las cartas comodín. La familia nunca importa: un juego son cartas del mismo valor.','12 rondas, cada una con una meta fija (tabla abajo). Cada jugador recibe 12 fichas para todo el juego.','El corte: antes de repartir, toda Mímica que salga al cortar es para quien reparte, como parte de su mano. La siguiente carta después del reparto empieza la pila boca arriba.','Cada turno: 1) roba: la de boca arriba gratis, la de encima del mazo, o paga 1 ficha por la de boca arriba más 4 del mazo; 2) baja si quieres; 3) tira una carta (salvo que hayas bajado tu última carta y ganado).','Fuera de turno: quien no haya bajado puede pedir comprar la carta de arriba más 3 del mazo por 1 ficha, mientras esté disponible (antes de que el jugador en turno la tome, o después de que robe del mazo, hasta que tire). El jugador en turno siempre tiene el primer derecho a tomarla. Luego se pregunta, en orden, a los siguientes en el turno. Si todos pasan, la compra quien la pidió. Solo una compra por turno.','Bajar: ve organizando tu mano en grupos por número. En tu turno, baja exactamente la meta de la ronda, toda junta. Un juego es de un mismo número con al menos 2 cartas que no sean Mímica y puede tener más de 3 o 4 cartas. Dos juegos pueden ser del mismo número.','Una vez que bajaste, solo puedes robar del mazo: ni la de boca arriba ni compras. Agrega cartas a tus juegos. Una carta de un número que no tienes puede ir junto al juego de otro jugador de ese número; queda en tu área y cuenta para ti. Las Mímicas solo van en tus propios juegos.','Ganas la ronda al deshacerte de tu última carta: tirándola, o bajándola en un juego según las reglas de arriba.','Puntos: quien gana la ronda suma sus cartas en mesa + 50. Los demás suman sus cartas en mesa menos las de su mano. Rana de Oro = 20; del 2 al 7 = 5; 8, 9, 10, Príncipe, Reina y Rey = 10; Mímica = 50.','Tras 12 rondas gana el total más alto. Cada ficha sobrante vale 50. En empate gana quien tenga más fichas, luego más rondas ganadas.','Quien inicia sesión puede comprar 1 ficha extra por juego por 100 Lotus. Se puede usar, pero una ficha comprada nunca cuenta para el bono de fichas al final.'],
   rcol:['Ronda','Cartas','Meta']}
 };
 // ===== CARD ART (generated from the Art Deco deck design) =====
 const DECK = {"fam": ["<path d=\"M12 12 L12 3 A9 9 0 1 0 20.5 8.8 Z\" fill=\"#1f6b4a\" stroke=\"#c9a24a\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/>", "<path d=\"M12 2.5 C12 2.5 4.5 11 4.5 15.2 A7.5 7.5 0 0 0 19.5 15.2 C19.5 11 12 2.5 12 2.5Z\" fill=\"#1f4e8c\" stroke=\"#c9a24a\" stroke-width=\"1.2\"/>", "<ellipse cx=\"7.4\" cy=\"8.4\" rx=\"5\" ry=\"2.8\" fill=\"none\" stroke=\"#9b1d2e\" stroke-width=\"1.4\" transform=\"rotate(-30 7.4 8.4)\"/><ellipse cx=\"16.6\" cy=\"8.4\" rx=\"5\" ry=\"2.8\" fill=\"none\" stroke=\"#9b1d2e\" stroke-width=\"1.4\" transform=\"rotate(30 16.6 8.4)\"/><ellipse cx=\"12\" cy=\"14\" rx=\"4.2\" ry=\"6.4\" fill=\"#9b1d2e\" stroke=\"#c9a24a\" stroke-width=\"1.1\"/><circle cx=\"12\" cy=\"6.4\" r=\"2.6\" fill=\"#9b1d2e\"/>", "<rect x=\"11.2\" y=\"15\" width=\"1.6\" height=\"8.6\" fill=\"#b8801c\"/><rect x=\"8\" y=\"2\" width=\"8\" height=\"15\" rx=\"4\" fill=\"#b8801c\" stroke=\"#c9a24a\" stroke-width=\"1.1\"/>"], "panel": ["#0f3d2e", "#1b2a4a", "#5e1a28", "#4a3410"], "crown": {"P": "<svg class=\"cr\" width=\"24\" height=\"14\" viewBox=\"0 0 26 14\" aria-hidden=\"true\"><rect x=\"0\" y=\"8\" width=\"26\" height=\"4\" rx=\"1\" fill=\"#141414\"/><g fill=\"#141414\"><circle cx=\"3\" cy=\"5.6\" r=\"2\"/><circle cx=\"13\" cy=\"3.6\" r=\"2.6\"/><circle cx=\"23\" cy=\"5.6\" r=\"2\"/></g></svg>", "Q": "<svg class=\"cr\" width=\"24\" height=\"16\" viewBox=\"0 0 54 30\" aria-hidden=\"true\"><path d=\"M3 24 L13 12 L20 21 L27 6 L34 21 L41 12 L51 24Z\" fill=\"none\" stroke=\"#141414\" stroke-width=\"3.4\" stroke-linejoin=\"round\"/><path d=\"M1 27 L53 27\" stroke=\"#141414\" stroke-width=\"4\"/></svg>", "K": "<svg class=\"cr\" width=\"24\" height=\"20\" viewBox=\"0 0 46 30\" aria-hidden=\"true\"><path d=\"M1 28 L1 8 L11 16 L23 0 L35 16 L45 8 L45 28Z\" fill=\"#141414\"/></svg>"}, "royal": {"P": "<svg  viewBox=\"0 0 120 230\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"120\" height=\"230\" rx=\"6\" fill=\"PANELX\"/><g><path d=\"M0 115 C6 94 30 88 60 88 C90 88 114 94 120 115Z\" fill=\"#141414\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><path d=\"M48 89 L60 115 L72 89Z\" fill=\"#f3ead6\"/><path d=\"M60 96 L52 91 L52 101Z M60 96 L68 91 L68 101Z\" fill=\"#c9a24a\"/><circle cx=\"60\" cy=\"96\" r=\"1.8\" fill=\"#9c7a2c\"/><path d=\"M30 92 L44 115 M90 92 L76 115\" stroke=\"#c9a24a\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"31\" r=\"15\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><circle cx=\"80\" cy=\"31\" r=\"15\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><path d=\"M12 66 C10 42 30 34 60 33 C90 34 110 42 108 66 C106 84 88 92 60 92 C32 92 14 84 12 66Z\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><circle cx=\"40\" cy=\"31\" r=\"14\" fill=\"#2f6e4e\"/><circle cx=\"80\" cy=\"31\" r=\"14\" fill=\"#2f6e4e\"/><path d=\"M26 78 Q60 94 94 78\" stroke=\"#c9a24a\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".55\"/><g fill=\"#c9a24a\" opacity=\".55\"><circle cx=\"22\" cy=\"60\" r=\"1.2\"/><circle cx=\"27\" cy=\"52\" r=\".9\"/><circle cx=\"98\" cy=\"58\" r=\"1.2\"/><circle cx=\"93\" cy=\"50\" r=\".9\"/><circle cx=\"60\" cy=\"42\" r=\".9\"/></g><circle cx=\"40\" cy=\"31\" r=\"9.5\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.3\"/><rect x=\"35.23\" y=\"36.08\" width=\"12.54\" height=\"2.85\" rx=\"1.43\" fill=\"#141414\"/><path d=\"M31.38 35.00 A9.5 9.5 0 1 1 48.62 35.00 Z\" fill=\"#1d4a33\"/><path d=\"M31.38 35.00 L48.62 35.00\" stroke=\"#c9a24a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"31\" r=\"9.5\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.3\"/><rect x=\"72.23\" y=\"34.08\" width=\"12.54\" height=\"2.85\" rx=\"1.43\" fill=\"#141414\"/><path d=\"M70.55 32.00 A9.5 9.5 0 1 1 89.45 32.00 Z\" fill=\"#1d4a33\"/><path d=\"M70.55 32.00 L89.45 32.00\" stroke=\"#c9a24a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><g fill=\"#141414\"><circle cx=\"55\" cy=\"52\" r=\"1.3\"/><circle cx=\"65\" cy=\"52\" r=\"1.3\"/></g><path d=\"M30 68 Q62 80 90 66\" stroke=\"#0a1a12\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M30 68 Q62 80 90 66\" stroke=\"#c9a24a\" stroke-width=\"0.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".7\"/><path d=\"M89 66 C100 62 104 50 112 46 C118 43 120 49 116 51\" stroke=\"#c9a24a\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(116 42) rotate(20) scale(1.05)\"><ellipse cx=\"-3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(-30 -3.4 -2.6)\"/><ellipse cx=\"3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(30 3.4 -2.6)\"/><ellipse cx=\"0\" cy=\"1.6\" rx=\"2.4\" ry=\"3.6\" fill=\"#c9a24a\"/><circle cx=\"0\" cy=\"-2.6\" r=\"1.8\" fill=\"#c9a24a\"/></g><circle cx=\"80\" cy=\"31\" r=\"12\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1.8\"/><path d=\"M92 33 Q102 52 96 74\" stroke=\"#c9a24a\" stroke-width=\"0.9\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(28 4) rotate(-12)\"><rect x=\"0\" y=\"6\" width=\"26\" height=\"4\" rx=\"1\" fill=\"#c9a24a\"/><g fill=\"#c9a24a\"><circle cx=\"3\" cy=\"4\" r=\"2\"/><circle cx=\"13\" cy=\"2.4\" r=\"2.4\"/><circle cx=\"23\" cy=\"4\" r=\"2\"/></g></g></g><g transform=\"rotate(180 60 115)\"><path d=\"M0 115 C6 94 30 88 60 88 C90 88 114 94 120 115Z\" fill=\"#141414\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><path d=\"M48 89 L60 115 L72 89Z\" fill=\"#f3ead6\"/><path d=\"M60 96 L52 91 L52 101Z M60 96 L68 91 L68 101Z\" fill=\"#c9a24a\"/><circle cx=\"60\" cy=\"96\" r=\"1.8\" fill=\"#9c7a2c\"/><path d=\"M30 92 L44 115 M90 92 L76 115\" stroke=\"#c9a24a\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"31\" r=\"15\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><circle cx=\"80\" cy=\"31\" r=\"15\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><path d=\"M12 66 C10 42 30 34 60 33 C90 34 110 42 108 66 C106 84 88 92 60 92 C32 92 14 84 12 66Z\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><circle cx=\"40\" cy=\"31\" r=\"14\" fill=\"#2f6e4e\"/><circle cx=\"80\" cy=\"31\" r=\"14\" fill=\"#2f6e4e\"/><path d=\"M26 78 Q60 94 94 78\" stroke=\"#c9a24a\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".55\"/><g fill=\"#c9a24a\" opacity=\".55\"><circle cx=\"22\" cy=\"60\" r=\"1.2\"/><circle cx=\"27\" cy=\"52\" r=\".9\"/><circle cx=\"98\" cy=\"58\" r=\"1.2\"/><circle cx=\"93\" cy=\"50\" r=\".9\"/><circle cx=\"60\" cy=\"42\" r=\".9\"/></g><circle cx=\"40\" cy=\"31\" r=\"9.5\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.3\"/><rect x=\"35.23\" y=\"36.08\" width=\"12.54\" height=\"2.85\" rx=\"1.43\" fill=\"#141414\"/><path d=\"M31.38 35.00 A9.5 9.5 0 1 1 48.62 35.00 Z\" fill=\"#1d4a33\"/><path d=\"M31.38 35.00 L48.62 35.00\" stroke=\"#c9a24a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"31\" r=\"9.5\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.3\"/><rect x=\"72.23\" y=\"34.08\" width=\"12.54\" height=\"2.85\" rx=\"1.43\" fill=\"#141414\"/><path d=\"M70.55 32.00 A9.5 9.5 0 1 1 89.45 32.00 Z\" fill=\"#1d4a33\"/><path d=\"M70.55 32.00 L89.45 32.00\" stroke=\"#c9a24a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><g fill=\"#141414\"><circle cx=\"55\" cy=\"52\" r=\"1.3\"/><circle cx=\"65\" cy=\"52\" r=\"1.3\"/></g><path d=\"M30 68 Q62 80 90 66\" stroke=\"#0a1a12\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M30 68 Q62 80 90 66\" stroke=\"#c9a24a\" stroke-width=\"0.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".7\"/><path d=\"M89 66 C100 62 104 50 112 46 C118 43 120 49 116 51\" stroke=\"#c9a24a\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(116 42) rotate(20) scale(1.05)\"><ellipse cx=\"-3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(-30 -3.4 -2.6)\"/><ellipse cx=\"3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(30 3.4 -2.6)\"/><ellipse cx=\"0\" cy=\"1.6\" rx=\"2.4\" ry=\"3.6\" fill=\"#c9a24a\"/><circle cx=\"0\" cy=\"-2.6\" r=\"1.8\" fill=\"#c9a24a\"/></g><circle cx=\"80\" cy=\"31\" r=\"12\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1.8\"/><path d=\"M92 33 Q102 52 96 74\" stroke=\"#c9a24a\" stroke-width=\"0.9\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(28 4) rotate(-12)\"><rect x=\"0\" y=\"6\" width=\"26\" height=\"4\" rx=\"1\" fill=\"#c9a24a\"/><g fill=\"#c9a24a\"><circle cx=\"3\" cy=\"4\" r=\"2\"/><circle cx=\"13\" cy=\"2.4\" r=\"2.4\"/><circle cx=\"23\" cy=\"4\" r=\"2\"/></g></g></g><path d=\"M6 115 L114 115\" stroke=\"#c9a24a\" stroke-width=\"1\"/><rect x=\"2\" y=\"2\" width=\"116\" height=\"226\" rx=\"5\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><rect x=\"5\" y=\"5\" width=\"110\" height=\"220\" rx=\"3\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\".6\"/></svg>", "Q": "<svg  viewBox=\"0 0 120 230\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"120\" height=\"230\" rx=\"6\" fill=\"PANELX\"/><g><path d=\"M0 115 C6 94 30 88 60 88 C90 88 114 94 120 115Z\" fill=\"#141414\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><path d=\"M34 90 Q60 104 86 90\" stroke=\"#f3ead6\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.1 5\"/><path d=\"M40 97 Q60 110 80 97\" stroke=\"#f3ead6\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.1 5\"/><circle cx=\"40\" cy=\"31\" r=\"15\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><circle cx=\"80\" cy=\"31\" r=\"15\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><path d=\"M12 66 C10 42 30 34 60 33 C90 34 110 42 108 66 C106 84 88 92 60 92 C32 92 14 84 12 66Z\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><circle cx=\"40\" cy=\"31\" r=\"14\" fill=\"#2f6e4e\"/><circle cx=\"80\" cy=\"31\" r=\"14\" fill=\"#2f6e4e\"/><path d=\"M26 78 Q60 94 94 78\" stroke=\"#c9a24a\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".55\"/><g fill=\"#c9a24a\" opacity=\".55\"><circle cx=\"22\" cy=\"60\" r=\"1.2\"/><circle cx=\"27\" cy=\"52\" r=\".9\"/><circle cx=\"98\" cy=\"58\" r=\"1.2\"/><circle cx=\"93\" cy=\"50\" r=\".9\"/><circle cx=\"60\" cy=\"42\" r=\".9\"/></g><circle cx=\"40\" cy=\"31\" r=\"9.5\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.3\"/><rect x=\"35.23\" y=\"36.78\" width=\"12.54\" height=\"2.85\" rx=\"1.43\" fill=\"#141414\"/><path d=\"M31.92 36.00 A9.5 9.5 0 1 1 48.08 36.00 Z\" fill=\"#1d4a33\"/><path d=\"M31.92 36.00 L48.08 36.00\" stroke=\"#c9a24a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"31\" r=\"9.5\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.3\"/><rect x=\"72.23\" y=\"36.78\" width=\"12.54\" height=\"2.85\" rx=\"1.43\" fill=\"#141414\"/><path d=\"M71.92 36.00 A9.5 9.5 0 1 1 88.08 36.00 Z\" fill=\"#1d4a33\"/><path d=\"M71.92 36.00 L88.08 36.00\" stroke=\"#c9a24a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><g fill=\"#141414\"><circle cx=\"55\" cy=\"52\" r=\"1.3\"/><circle cx=\"65\" cy=\"52\" r=\"1.3\"/></g><path d=\"M30 68 Q62 80 90 66\" stroke=\"#0a1a12\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M30 68 Q62 80 90 66\" stroke=\"#c9a24a\" stroke-width=\"0.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".7\"/><path d=\"M89 66 C100 62 104 50 112 46 C118 43 120 49 116 51\" stroke=\"#c9a24a\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(116 42) rotate(20) scale(1.05)\"><ellipse cx=\"-3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(-30 -3.4 -2.6)\"/><ellipse cx=\"3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(30 3.4 -2.6)\"/><ellipse cx=\"0\" cy=\"1.6\" rx=\"2.4\" ry=\"3.6\" fill=\"#c9a24a\"/><circle cx=\"0\" cy=\"-2.6\" r=\"1.8\" fill=\"#c9a24a\"/></g><g transform=\"translate(60 14)\"><path d=\"M-24 6 L-14 -6 L-7 3 L0 -12 L7 3 L14 -6 L24 6Z\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"0\" cy=\"-12\" r=\"2.4\" fill=\"#c9a24a\"/><path d=\"M-26 8 L26 8\" stroke=\"#c9a24a\" stroke-width=\"2.4\"/></g><g fill=\"#c9a24a\"><circle cx=\"14\" cy=\"72\" r=\"1.6\"/><path d=\"M14 74 l-2.4 6 2.4 2.6 2.4 -2.6Z\"/><circle cx=\"106\" cy=\"72\" r=\"1.6\"/><path d=\"M106 74 l-2.4 6 2.4 2.6 2.4 -2.6Z\"/></g></g><g transform=\"rotate(180 60 115)\"><path d=\"M0 115 C6 94 30 88 60 88 C90 88 114 94 120 115Z\" fill=\"#141414\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><path d=\"M34 90 Q60 104 86 90\" stroke=\"#f3ead6\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.1 5\"/><path d=\"M40 97 Q60 110 80 97\" stroke=\"#f3ead6\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.1 5\"/><circle cx=\"40\" cy=\"31\" r=\"15\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><circle cx=\"80\" cy=\"31\" r=\"15\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><path d=\"M12 66 C10 42 30 34 60 33 C90 34 110 42 108 66 C106 84 88 92 60 92 C32 92 14 84 12 66Z\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><circle cx=\"40\" cy=\"31\" r=\"14\" fill=\"#2f6e4e\"/><circle cx=\"80\" cy=\"31\" r=\"14\" fill=\"#2f6e4e\"/><path d=\"M26 78 Q60 94 94 78\" stroke=\"#c9a24a\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".55\"/><g fill=\"#c9a24a\" opacity=\".55\"><circle cx=\"22\" cy=\"60\" r=\"1.2\"/><circle cx=\"27\" cy=\"52\" r=\".9\"/><circle cx=\"98\" cy=\"58\" r=\"1.2\"/><circle cx=\"93\" cy=\"50\" r=\".9\"/><circle cx=\"60\" cy=\"42\" r=\".9\"/></g><circle cx=\"40\" cy=\"31\" r=\"9.5\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.3\"/><rect x=\"35.23\" y=\"36.78\" width=\"12.54\" height=\"2.85\" rx=\"1.43\" fill=\"#141414\"/><path d=\"M31.92 36.00 A9.5 9.5 0 1 1 48.08 36.00 Z\" fill=\"#1d4a33\"/><path d=\"M31.92 36.00 L48.08 36.00\" stroke=\"#c9a24a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"31\" r=\"9.5\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.3\"/><rect x=\"72.23\" y=\"36.78\" width=\"12.54\" height=\"2.85\" rx=\"1.43\" fill=\"#141414\"/><path d=\"M71.92 36.00 A9.5 9.5 0 1 1 88.08 36.00 Z\" fill=\"#1d4a33\"/><path d=\"M71.92 36.00 L88.08 36.00\" stroke=\"#c9a24a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><g fill=\"#141414\"><circle cx=\"55\" cy=\"52\" r=\"1.3\"/><circle cx=\"65\" cy=\"52\" r=\"1.3\"/></g><path d=\"M30 68 Q62 80 90 66\" stroke=\"#0a1a12\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M30 68 Q62 80 90 66\" stroke=\"#c9a24a\" stroke-width=\"0.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".7\"/><path d=\"M89 66 C100 62 104 50 112 46 C118 43 120 49 116 51\" stroke=\"#c9a24a\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(116 42) rotate(20) scale(1.05)\"><ellipse cx=\"-3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(-30 -3.4 -2.6)\"/><ellipse cx=\"3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(30 3.4 -2.6)\"/><ellipse cx=\"0\" cy=\"1.6\" rx=\"2.4\" ry=\"3.6\" fill=\"#c9a24a\"/><circle cx=\"0\" cy=\"-2.6\" r=\"1.8\" fill=\"#c9a24a\"/></g><g transform=\"translate(60 14)\"><path d=\"M-24 6 L-14 -6 L-7 3 L0 -12 L7 3 L14 -6 L24 6Z\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"0\" cy=\"-12\" r=\"2.4\" fill=\"#c9a24a\"/><path d=\"M-26 8 L26 8\" stroke=\"#c9a24a\" stroke-width=\"2.4\"/></g><g fill=\"#c9a24a\"><circle cx=\"14\" cy=\"72\" r=\"1.6\"/><path d=\"M14 74 l-2.4 6 2.4 2.6 2.4 -2.6Z\"/><circle cx=\"106\" cy=\"72\" r=\"1.6\"/><path d=\"M106 74 l-2.4 6 2.4 2.6 2.4 -2.6Z\"/></g></g><path d=\"M6 115 L114 115\" stroke=\"#c9a24a\" stroke-width=\"1\"/><rect x=\"2\" y=\"2\" width=\"116\" height=\"226\" rx=\"5\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><rect x=\"5\" y=\"5\" width=\"110\" height=\"220\" rx=\"3\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\".6\"/></svg>", "K": "<svg  viewBox=\"0 0 120 230\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"120\" height=\"230\" rx=\"6\" fill=\"PANELX\"/><g><path d=\"M0 115 C6 94 30 88 60 88 C90 88 114 94 120 115Z\" fill=\"#6b1622\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><path d=\"M14 100 C30 90 46 92 60 100 C74 92 90 90 106 100 L110 115 L10 115Z\" fill=\"#f3ead6\" stroke=\"#c9a24a\" stroke-width=\"1.2\"/><path d=\"M24 104 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><path d=\"M38 101 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><path d=\"M52 106 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><path d=\"M68 106 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><path d=\"M82 101 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><path d=\"M96 104 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><path d=\"M30 110 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><path d=\"M90 110 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><path d=\"M60 111 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><circle cx=\"40\" cy=\"31\" r=\"15\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><circle cx=\"80\" cy=\"31\" r=\"15\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><path d=\"M12 66 C10 42 30 34 60 33 C90 34 110 42 108 66 C106 84 88 92 60 92 C32 92 14 84 12 66Z\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><circle cx=\"40\" cy=\"31\" r=\"14\" fill=\"#2f6e4e\"/><circle cx=\"80\" cy=\"31\" r=\"14\" fill=\"#2f6e4e\"/><path d=\"M26 78 Q60 94 94 78\" stroke=\"#c9a24a\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".55\"/><g fill=\"#c9a24a\" opacity=\".55\"><circle cx=\"22\" cy=\"60\" r=\"1.2\"/><circle cx=\"27\" cy=\"52\" r=\".9\"/><circle cx=\"98\" cy=\"58\" r=\"1.2\"/><circle cx=\"93\" cy=\"50\" r=\".9\"/><circle cx=\"60\" cy=\"42\" r=\".9\"/></g><circle cx=\"40\" cy=\"31\" r=\"9.5\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.3\"/><rect x=\"33.73\" y=\"36.98\" width=\"12.54\" height=\"2.85\" rx=\"1.43\" fill=\"#141414\"/><path d=\"M31.92 36.00 A9.5 9.5 0 1 1 48.08 36.00 Z\" fill=\"#1d4a33\"/><path d=\"M31.92 36.00 L48.08 36.00\" stroke=\"#c9a24a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"31\" r=\"9.5\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.3\"/><rect x=\"73.73\" y=\"36.18\" width=\"12.54\" height=\"2.85\" rx=\"1.43\" fill=\"#141414\"/><path d=\"M71.38 35.00 A9.5 9.5 0 1 1 88.62 35.00 Z\" fill=\"#1d4a33\"/><path d=\"M71.38 35.00 L88.62 35.00\" stroke=\"#c9a24a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><g fill=\"#141414\"><circle cx=\"55\" cy=\"52\" r=\"1.3\"/><circle cx=\"65\" cy=\"52\" r=\"1.3\"/></g><path d=\"M32 70 Q60 64 88 70\" stroke=\"#0a1a12\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 70 Q60 64 88 70\" stroke=\"#c9a24a\" stroke-width=\"0.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".7\"/><path d=\"M89 66 C100 62 104 50 112 46 C118 43 120 49 116 51\" stroke=\"#c9a24a\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(116 42) rotate(20) scale(1.05)\"><ellipse cx=\"-3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(-30 -3.4 -2.6)\"/><ellipse cx=\"3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(30 3.4 -2.6)\"/><ellipse cx=\"0\" cy=\"1.6\" rx=\"2.4\" ry=\"3.6\" fill=\"#c9a24a\"/><circle cx=\"0\" cy=\"-2.6\" r=\"1.8\" fill=\"#c9a24a\"/></g><g transform=\"translate(60 6)\"><path d=\"M-22 12 L-22 -6 L-12 2 L0 -14 L12 2 L22 -6 L22 12Z\" fill=\"#c9a24a\" stroke=\"#9c7a2c\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><path d=\"M-22 8 L22 8\" stroke=\"#9c7a2c\" stroke-width=\"1.2\"/><circle cx=\"0\" cy=\"-2\" r=\"2.6\" fill=\"#9b1d2e\"/><circle cx=\"-12\" cy=\"4\" r=\"1.6\" fill=\"#1f4e8c\"/><circle cx=\"12\" cy=\"4\" r=\"1.6\" fill=\"#1f4e8c\"/></g><path d=\"M104 115 L104 70\" stroke=\"#c9a24a\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"104\" cy=\"66\" r=\"4\" fill=\"#c9a24a\"/></g><g transform=\"rotate(180 60 115)\"><path d=\"M0 115 C6 94 30 88 60 88 C90 88 114 94 120 115Z\" fill=\"#6b1622\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><path d=\"M14 100 C30 90 46 92 60 100 C74 92 90 90 106 100 L110 115 L10 115Z\" fill=\"#f3ead6\" stroke=\"#c9a24a\" stroke-width=\"1.2\"/><path d=\"M24 104 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><path d=\"M38 101 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><path d=\"M52 106 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><path d=\"M68 106 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><path d=\"M82 101 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><path d=\"M96 104 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><path d=\"M30 110 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><path d=\"M90 110 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><path d=\"M60 111 l-1 3 1 1.4 1 -1.4Z\" fill=\"#141414\"/><circle cx=\"40\" cy=\"31\" r=\"15\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><circle cx=\"80\" cy=\"31\" r=\"15\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><path d=\"M12 66 C10 42 30 34 60 33 C90 34 110 42 108 66 C106 84 88 92 60 92 C32 92 14 84 12 66Z\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><circle cx=\"40\" cy=\"31\" r=\"14\" fill=\"#2f6e4e\"/><circle cx=\"80\" cy=\"31\" r=\"14\" fill=\"#2f6e4e\"/><path d=\"M26 78 Q60 94 94 78\" stroke=\"#c9a24a\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".55\"/><g fill=\"#c9a24a\" opacity=\".55\"><circle cx=\"22\" cy=\"60\" r=\"1.2\"/><circle cx=\"27\" cy=\"52\" r=\".9\"/><circle cx=\"98\" cy=\"58\" r=\"1.2\"/><circle cx=\"93\" cy=\"50\" r=\".9\"/><circle cx=\"60\" cy=\"42\" r=\".9\"/></g><circle cx=\"40\" cy=\"31\" r=\"9.5\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.3\"/><rect x=\"33.73\" y=\"36.98\" width=\"12.54\" height=\"2.85\" rx=\"1.43\" fill=\"#141414\"/><path d=\"M31.92 36.00 A9.5 9.5 0 1 1 48.08 36.00 Z\" fill=\"#1d4a33\"/><path d=\"M31.92 36.00 L48.08 36.00\" stroke=\"#c9a24a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"31\" r=\"9.5\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.3\"/><rect x=\"73.73\" y=\"36.18\" width=\"12.54\" height=\"2.85\" rx=\"1.43\" fill=\"#141414\"/><path d=\"M71.38 35.00 A9.5 9.5 0 1 1 88.62 35.00 Z\" fill=\"#1d4a33\"/><path d=\"M71.38 35.00 L88.62 35.00\" stroke=\"#c9a24a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><g fill=\"#141414\"><circle cx=\"55\" cy=\"52\" r=\"1.3\"/><circle cx=\"65\" cy=\"52\" r=\"1.3\"/></g><path d=\"M32 70 Q60 64 88 70\" stroke=\"#0a1a12\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 70 Q60 64 88 70\" stroke=\"#c9a24a\" stroke-width=\"0.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".7\"/><path d=\"M89 66 C100 62 104 50 112 46 C118 43 120 49 116 51\" stroke=\"#c9a24a\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(116 42) rotate(20) scale(1.05)\"><ellipse cx=\"-3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(-30 -3.4 -2.6)\"/><ellipse cx=\"3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(30 3.4 -2.6)\"/><ellipse cx=\"0\" cy=\"1.6\" rx=\"2.4\" ry=\"3.6\" fill=\"#c9a24a\"/><circle cx=\"0\" cy=\"-2.6\" r=\"1.8\" fill=\"#c9a24a\"/></g><g transform=\"translate(60 6)\"><path d=\"M-22 12 L-22 -6 L-12 2 L0 -14 L12 2 L22 -6 L22 12Z\" fill=\"#c9a24a\" stroke=\"#9c7a2c\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><path d=\"M-22 8 L22 8\" stroke=\"#9c7a2c\" stroke-width=\"1.2\"/><circle cx=\"0\" cy=\"-2\" r=\"2.6\" fill=\"#9b1d2e\"/><circle cx=\"-12\" cy=\"4\" r=\"1.6\" fill=\"#1f4e8c\"/><circle cx=\"12\" cy=\"4\" r=\"1.6\" fill=\"#1f4e8c\"/></g><path d=\"M104 115 L104 70\" stroke=\"#c9a24a\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"104\" cy=\"66\" r=\"4\" fill=\"#c9a24a\"/></g><path d=\"M6 115 L114 115\" stroke=\"#c9a24a\" stroke-width=\"1\"/><rect x=\"2\" y=\"2\" width=\"116\" height=\"226\" rx=\"5\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><rect x=\"5\" y=\"5\" width=\"110\" height=\"220\" rx=\"3\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\".6\"/></svg>"}, "lay": {"2": [[75, 30, 0], [75, 200, 1]], "3": [[75, 30, 0], [75, 115, 0], [75, 200, 1]], "4": [[34, 30, 0], [116, 30, 0], [34, 200, 1], [116, 200, 1]], "5": [[34, 30, 0], [116, 30, 0], [75, 115, 0], [34, 200, 1], [116, 200, 1]], "6": [[34, 30, 0], [116, 30, 0], [34, 115, 0], [116, 115, 0], [34, 200, 1], [116, 200, 1]], "7": [[34, 30, 0], [116, 30, 0], [75, 72, 0], [34, 115, 0], [116, 115, 0], [34, 200, 1], [116, 200, 1]], "8": [[34, 30, 0], [116, 30, 0], [75, 72, 0], [34, 115, 0], [116, 115, 0], [75, 158, 1], [34, 200, 1], [116, 200, 1]], "9": [[34, 30, 0], [116, 30, 0], [34, 87, 0], [116, 87, 0], [75, 115, 0], [34, 143, 1], [116, 143, 1], [34, 200, 1], [116, 200, 1]], "10": [[34, 30, 0], [116, 30, 0], [75, 58, 0], [34, 87, 0], [116, 87, 0], [34, 143, 1], [116, 143, 1], [75, 172, 1], [34, 200, 1], [116, 200, 1]]}, "gfly": "<g transform=\"translate(84 104) rotate(15) scale(1.3)\"><ellipse cx=\"-3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(-30 -3.4 -2.6)\"/><ellipse cx=\"3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(30 3.4 -2.6)\"/><ellipse cx=\"0\" cy=\"1.6\" rx=\"2.4\" ry=\"3.6\" fill=\"#c9a24a\"/><circle cx=\"0\" cy=\"-2.6\" r=\"1.8\" fill=\"#c9a24a\"/></g>", "golden": "<svg width=\"250\" height=\"350\" viewBox=\"0 0 250 350\" aria-hidden=\"true\"><defs><clipPath id=\"oc\"><rect x=\"14\" y=\"14\" width=\"222\" height=\"322\" rx=\"8\"/></clipPath></defs><g clip-path=\"url(#oc)\"><path d=\"M155.0 160.0 L325.0 160.0\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M154.2 166.7 L320.0 204.5\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M152.0 173.0 L305.2 246.8\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M148.5 178.7 L281.4 284.7\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M143.7 183.5 L249.7 316.4\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M138.0 187.0 L211.8 340.2\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M131.7 189.2 L169.5 355.0\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M125.0 190.0 L125.0 360.0\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M118.3 189.2 L80.5 355.0\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M112.0 187.0 L38.2 340.2\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M106.3 183.5 L0.3 316.4\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M101.5 178.7 L-31.4 284.7\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M98.0 173.0 L-55.2 246.8\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M95.8 166.7 L-70.0 204.5\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M95.0 160.0 L-75.0 160.0\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M95.8 153.3 L-70.0 115.5\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M98.0 147.0 L-55.2 73.2\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M101.5 141.3 L-31.4 35.3\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M106.3 136.5 L0.3 3.6\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M112.0 133.0 L38.2 -20.2\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M118.3 130.8 L80.5 -35.0\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M125.0 130.0 L125.0 -40.0\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M131.7 130.8 L169.5 -35.0\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M138.0 133.0 L211.8 -20.2\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M143.7 136.5 L249.7 3.6\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M148.5 141.3 L281.4 35.3\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M152.0 147.0 L305.2 73.2\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/><path d=\"M154.2 153.3 L320.0 115.5\" stroke=\"#c9a24a\" stroke-width=\".7\" opacity=\".5\"/></g><circle cx=\"125\" cy=\"160\" r=\"70\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\".8\" opacity=\".6\"/><g transform=\"translate(65 76)\"><path d=\"M30 112 Q8 116 12 134 L44 134Z M90 112 Q112 116 108 134 L76 134Z\" fill=\"#d4ae55\" stroke=\"#7a5a1c\" stroke-width=\"1.4\"/><circle cx=\"44\" cy=\"44\" r=\"12\" fill=\"#d4ae55\" stroke=\"#7a5a1c\" stroke-width=\"1.4\"/><circle cx=\"76\" cy=\"44\" r=\"12\" fill=\"#d4ae55\" stroke=\"#7a5a1c\" stroke-width=\"1.4\"/><path d=\"M60 44 C86 44 100 70 100 98 C100 122 84 132 60 132 C36 132 20 122 20 98 C20 70 34 44 60 44Z\" fill=\"#d4ae55\" stroke=\"#7a5a1c\" stroke-width=\"1.4\"/><circle cx=\"44\" cy=\"44\" r=\"10.6\" fill=\"#d4ae55\"/><circle cx=\"76\" cy=\"44\" r=\"10.6\" fill=\"#d4ae55\"/><circle cx=\"44\" cy=\"44\" r=\"7.5\" fill=\"#f6e7b0\" stroke=\"#7a5a1c\" stroke-width=\"1.3\"/><rect x=\"40.05\" y=\"44.88\" width=\"9.90\" height=\"2.25\" rx=\"1.12\" fill=\"#141414\"/><path d=\"M36.77 46.00 A7.5 7.5 0 1 1 51.23 46.00 Z\" fill=\"#d4ae55\"/><path d=\"M36.77 46.00 L51.23 46.00\" stroke=\"#7a5a1c\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><circle cx=\"76\" cy=\"44\" r=\"7.5\" fill=\"#f6e7b0\" stroke=\"#7a5a1c\" stroke-width=\"1.3\"/><rect x=\"70.05\" y=\"44.88\" width=\"9.90\" height=\"2.25\" rx=\"1.12\" fill=\"#141414\"/><path d=\"M68.77 46.00 A7.5 7.5 0 1 1 83.23 46.00 Z\" fill=\"#d4ae55\"/><path d=\"M68.77 46.00 L83.23 46.00\" stroke=\"#7a5a1c\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M36 74 Q60 86 84 72\" stroke=\"#7a5a1c\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M48 104 Q60 110 72 104 M44 116 Q60 122 76 116\" stroke=\"#7a5a1c\" stroke-width=\".8\" fill=\"none\" opacity=\".7\"/><path d=\"M34 98 L38 132 M86 98 L82 132\" stroke=\"#7a5a1c\" stroke-width=\"1\" fill=\"none\"/></g><path d=\"M70 212 L180 212 L172 224 L78 224Z M60 224 L190 224 L184 238 L66 238Z M52 238 L198 238 L198 250 L52 250Z\" fill=\"#c9a24a\" stroke=\"#9c7a2c\" stroke-width=\"1\"/><g transform=\"translate(166 96) rotate(24) scale(1.6)\"><ellipse cx=\"-3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(-30 -3.4 -2.6)\"/><ellipse cx=\"3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(30 3.4 -2.6)\"/><ellipse cx=\"0\" cy=\"1.6\" rx=\"2.4\" ry=\"3.6\" fill=\"#c9a24a\"/><circle cx=\"0\" cy=\"-2.6\" r=\"1.8\" fill=\"#c9a24a\"/></g><rect x=\"14\" y=\"14\" width=\"222\" height=\"322\" rx=\"8\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><rect x=\"19\" y=\"19\" width=\"212\" height=\"312\" rx=\"5\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\".6\"/></svg>", "mimic": "<svg width=\"250\" height=\"350\" viewBox=\"0 0 250 350\" aria-hidden=\"true\"><g transform=\"translate(35 60) scale(1.5)\"><path d=\"M30 112 Q8 116 12 134 L44 134Z M90 112 Q112 116 108 134 L76 134Z\" fill=\"#2a2a2a\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><circle cx=\"44\" cy=\"44\" r=\"12\" fill=\"#2a2a2a\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><circle cx=\"76\" cy=\"44\" r=\"12\" fill=\"#2a2a2a\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><path d=\"M60 44 C86 44 100 70 100 98 C100 122 84 132 60 132 C36 132 20 122 20 98 C20 70 34 44 60 44Z\" fill=\"#2a2a2a\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><defs><clipPath id=\"mq\"><path d=\"M60 44 C86 44 100 70 100 98 C100 122 84 132 60 132 C36 132 20 122 20 98 C20 70 34 44 60 44Z\"/><circle cx=\"44\" cy=\"44\" r=\"12\"/><circle cx=\"76\" cy=\"44\" r=\"12\"/><path d=\"M30 112 Q8 116 12 134 L44 134Z M90 112 Q112 116 108 134 L76 134Z\"/></clipPath></defs><g clip-path=\"url(#mq)\"><rect x=\"0\" y=\"0\" width=\"60\" height=\"96\" fill=\"#1f6b4a\"/><rect x=\"60\" y=\"0\" width=\"60\" height=\"96\" fill=\"#1f4e8c\"/><rect x=\"0\" y=\"96\" width=\"60\" height=\"60\" fill=\"#9b1d2e\"/><rect x=\"60\" y=\"96\" width=\"60\" height=\"60\" fill=\"#b8801c\"/><path d=\"M0 0 L-80 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M-80 0 L0 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M12 0 L-68 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M-68 0 L12 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M24 0 L-56 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M-56 0 L24 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M36 0 L-44 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M-44 0 L36 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M48 0 L-32 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M-32 0 L48 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M60 0 L-20 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M-20 0 L60 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M72 0 L-8 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M-8 0 L72 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M84 0 L4 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M4 0 L84 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M96 0 L16 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M16 0 L96 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M108 0 L28 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M28 0 L108 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M120 0 L40 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M40 0 L120 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M132 0 L52 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M52 0 L132 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M144 0 L64 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M64 0 L144 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M156 0 L76 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M76 0 L156 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M168 0 L88 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M88 0 L168 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M180 0 L100 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M100 0 L180 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M192 0 L112 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M112 0 L192 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M204 0 L124 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M124 0 L204 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M216 0 L136 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/><path d=\"M136 0 L216 140\" stroke=\"#c9a24a\" stroke-width=\".6\"/></g><circle cx=\"44\" cy=\"44\" r=\"10.6\" fill=\"none\"/><circle cx=\"76\" cy=\"44\" r=\"10.6\" fill=\"none\"/><circle cx=\"44\" cy=\"44\" r=\"7.5\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.3\"/><rect x=\"40.05\" y=\"44.88\" width=\"9.90\" height=\"2.25\" rx=\"1.12\" fill=\"#141414\"/><path d=\"M36.77 46.00 A7.5 7.5 0 1 1 51.23 46.00 Z\" fill=\"#111\"/><path d=\"M36.77 46.00 L51.23 46.00\" stroke=\"#c9a24a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><circle cx=\"76\" cy=\"44\" r=\"7.5\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.3\"/><rect x=\"70.05\" y=\"44.88\" width=\"9.90\" height=\"2.25\" rx=\"1.12\" fill=\"#141414\"/><path d=\"M68.77 46.00 A7.5 7.5 0 1 1 83.23 46.00 Z\" fill=\"#111\"/><path d=\"M68.77 46.00 L83.23 46.00\" stroke=\"#c9a24a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M36 74 Q60 86 84 72\" stroke=\"#c9a24a\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M48 104 Q60 110 72 104 M44 116 Q60 122 76 116\" stroke=\"#c9a24a\" stroke-width=\".8\" fill=\"none\" opacity=\".7\"/><path d=\"M34 98 L38 132 M86 98 L82 132\" stroke=\"#c9a24a\" stroke-width=\"1\" fill=\"none\"/></g><rect x=\"14\" y=\"14\" width=\"222\" height=\"322\" rx=\"8\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><rect x=\"19\" y=\"19\" width=\"212\" height=\"312\" rx=\"5\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\".6\" stroke-dasharray=\"3 3\"/></svg>", "back": "<svg width=\"250\" height=\"350\" viewBox=\"0 0 250 350\" aria-hidden=\"true\"><rect width=\"250\" height=\"350\" rx=\"14\" fill=\"#0f3d2e\"/><rect x=\"10\" y=\"10\" width=\"230\" height=\"330\" rx=\"8\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><rect x=\"15\" y=\"15\" width=\"220\" height=\"320\" rx=\"5\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\".6\"/><g transform=\"translate(15 15) rotate(0)\"><path d=\"M0 0 L70.0 0.0\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L68.7 13.7\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L64.7 26.8\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L58.2 38.9\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L49.5 49.5\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L38.9 58.2\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L26.8 64.7\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L13.7 68.7\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L0.0 70.0\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M28.0 0 A28.0 28.0 0 0 1 0 28.0\" stroke=\"#c9a24a\" stroke-width=\".8\" fill=\"none\"/><path d=\"M49.0 0 A49.0 49.0 0 0 1 0 49.0\" stroke=\"#c9a24a\" stroke-width=\".8\" fill=\"none\"/><path d=\"M70 0 A70 70 0 0 1 0 70\" stroke=\"#c9a24a\" stroke-width=\".8\" fill=\"none\"/></g><g transform=\"translate(235 15) rotate(90)\"><path d=\"M0 0 L70.0 0.0\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L68.7 13.7\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L64.7 26.8\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L58.2 38.9\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L49.5 49.5\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L38.9 58.2\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L26.8 64.7\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L13.7 68.7\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L0.0 70.0\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M28.0 0 A28.0 28.0 0 0 1 0 28.0\" stroke=\"#c9a24a\" stroke-width=\".8\" fill=\"none\"/><path d=\"M49.0 0 A49.0 49.0 0 0 1 0 49.0\" stroke=\"#c9a24a\" stroke-width=\".8\" fill=\"none\"/><path d=\"M70 0 A70 70 0 0 1 0 70\" stroke=\"#c9a24a\" stroke-width=\".8\" fill=\"none\"/></g><g transform=\"translate(235 335) rotate(180)\"><path d=\"M0 0 L70.0 0.0\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L68.7 13.7\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L64.7 26.8\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L58.2 38.9\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L49.5 49.5\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L38.9 58.2\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L26.8 64.7\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L13.7 68.7\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L0.0 70.0\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M28.0 0 A28.0 28.0 0 0 1 0 28.0\" stroke=\"#c9a24a\" stroke-width=\".8\" fill=\"none\"/><path d=\"M49.0 0 A49.0 49.0 0 0 1 0 49.0\" stroke=\"#c9a24a\" stroke-width=\".8\" fill=\"none\"/><path d=\"M70 0 A70 70 0 0 1 0 70\" stroke=\"#c9a24a\" stroke-width=\".8\" fill=\"none\"/></g><g transform=\"translate(15 335) rotate(270)\"><path d=\"M0 0 L70.0 0.0\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L68.7 13.7\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L64.7 26.8\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L58.2 38.9\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L49.5 49.5\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L38.9 58.2\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L26.8 64.7\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L13.7 68.7\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M0 0 L0.0 70.0\" stroke=\"#c9a24a\" stroke-width=\".8\"/><path d=\"M28.0 0 A28.0 28.0 0 0 1 0 28.0\" stroke=\"#c9a24a\" stroke-width=\".8\" fill=\"none\"/><path d=\"M49.0 0 A49.0 49.0 0 0 1 0 49.0\" stroke=\"#c9a24a\" stroke-width=\".8\" fill=\"none\"/><path d=\"M70 0 A70 70 0 0 1 0 70\" stroke=\"#c9a24a\" stroke-width=\".8\" fill=\"none\"/></g><path d=\"M125 95 L190 175 L125 255 L60 175Z\" fill=\"#0a2c21\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><path d=\"M125 108 L179 175 L125 242 L71 175Z\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\".6\"/><g transform=\"translate(125 175)\"><g transform=\"scale(1.25)\"><circle cx=\"-16\" cy=\"0\" r=\"12\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><circle cx=\"-16\" cy=\"0\" r=\"8\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.1\"/><rect x=\"-21.4\" y=\"-1.2\" width=\"10.8\" height=\"2.4\" rx=\"1.2\" fill=\"#141414\"/><circle cx=\"16\" cy=\"0\" r=\"12\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><circle cx=\"16\" cy=\"0\" r=\"8\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.1\"/><rect x=\"10.6\" y=\"-1.2\" width=\"10.8\" height=\"2.4\" rx=\"1.2\" fill=\"#141414\"/></g></g><path d=\"M125 40 L125 80 M125 270 L125 310\" stroke=\"#c9a24a\" stroke-width=\".8\"/><circle cx=\"125\" cy=\"88\" r=\"2.4\" fill=\"#c9a24a\"/><circle cx=\"125\" cy=\"262\" r=\"2.4\" fill=\"#c9a24a\"/></svg>", "frog": "<path d=\"M0 115 C6 94 30 88 60 88 C90 88 114 94 120 115Z\" fill=\"#141414\" stroke=\"#c9a24a\" stroke-width=\"1.4\"/><circle cx=\"40\" cy=\"31\" r=\"15\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><circle cx=\"80\" cy=\"31\" r=\"15\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><path d=\"M12 66 C10 42 30 34 60 33 C90 34 110 42 108 66 C106 84 88 92 60 92 C32 92 14 84 12 66Z\" fill=\"#2f6e4e\" stroke=\"#c9a24a\" stroke-width=\"1.6\"/><circle cx=\"40\" cy=\"31\" r=\"14\" fill=\"#2f6e4e\"/><circle cx=\"80\" cy=\"31\" r=\"14\" fill=\"#2f6e4e\"/><path d=\"M26 78 Q60 94 94 78\" stroke=\"#c9a24a\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".55\"/><g fill=\"#c9a24a\" opacity=\".55\"><circle cx=\"22\" cy=\"60\" r=\"1.2\"/><circle cx=\"27\" cy=\"52\" r=\".9\"/><circle cx=\"98\" cy=\"58\" r=\"1.2\"/><circle cx=\"93\" cy=\"50\" r=\".9\"/><circle cx=\"60\" cy=\"42\" r=\".9\"/></g><circle cx=\"40\" cy=\"31\" r=\"9.5\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.3\"/><rect x=\"35.23\" y=\"35.58\" width=\"12.54\" height=\"2.85\" rx=\"1.43\" fill=\"#141414\"/><path d=\"M30.99 34.00 A9.5 9.5 0 1 1 49.01 34.00 Z\" fill=\"#1d4a33\"/><path d=\"M30.99 34.00 L49.01 34.00\" stroke=\"#c9a24a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"31\" r=\"9.5\" fill=\"#d8b25a\" stroke=\"#c9a24a\" stroke-width=\"1.3\"/><rect x=\"72.23\" y=\"35.58\" width=\"12.54\" height=\"2.85\" rx=\"1.43\" fill=\"#141414\"/><path d=\"M70.99 34.00 A9.5 9.5 0 1 1 89.01 34.00 Z\" fill=\"#1d4a33\"/><path d=\"M70.99 34.00 L89.01 34.00\" stroke=\"#c9a24a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><g fill=\"#141414\"><circle cx=\"55\" cy=\"52\" r=\"1.3\"/><circle cx=\"65\" cy=\"52\" r=\"1.3\"/></g><path d=\"M30 68 Q62 80 90 66\" stroke=\"#0a1a12\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M30 68 Q62 80 90 66\" stroke=\"#c9a24a\" stroke-width=\"0.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".7\"/><path d=\"M89 66 C100 62 104 50 112 46 C118 43 120 49 116 51\" stroke=\"#c9a24a\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(116 42) rotate(20) scale(1.05)\"><ellipse cx=\"-3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(-30 -3.4 -2.6)\"/><ellipse cx=\"3.4\" cy=\"-2.6\" rx=\"4.4\" ry=\"2.2\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1\" transform=\"rotate(30 3.4 -2.6)\"/><ellipse cx=\"0\" cy=\"1.6\" rx=\"2.4\" ry=\"3.6\" fill=\"#c9a24a\"/><circle cx=\"0\" cy=\"-2.6\" r=\"1.8\" fill=\"#c9a24a\"/></g>"};
+Object.assign(TX.en, {
+  acctPitch: 'Sign in to earn Lotus, join ponds with your friends and keep your stats.', signIn: 'Sign in', signOut: 'Sign out',
+  email: 'Your email', sendLink: 'Email me a sign-in link', signinHint: 'We’ll email you a link. Open it on this device to sign in. No password needed.',
+  checkMail: 'Check your inbox at {e} and open the link on this device.', nameT: 'Choose your name', nameHint: 'This is how other players will see you.', save: 'Save',
+  ponds: 'Ponds', shop: 'Shop', stats: 'My stats', inviteFriend: 'Invite a friend', inviteCopied: 'Invite link copied. You earn 100 Lotus when your friend finishes their first game.',
+  pondsT: 'Your ponds', pondsHint: 'Ponds are private groups for playing with your friends. Join by invitation only.', noPonds: 'You’re not in any pond yet.',
+  createPond: 'Create a pond', createBtn: 'Create', pondName: 'Pond name', joinPond: 'Join with an invite', inviteCodePh: 'Invite link or code', open: 'Open', membersN: '{n} members',
+  role_owner: 'Creator', role_admin: 'Admin', role_member: 'Member', makeAdmin: 'Make admin', makeMember: 'Make member', remove: 'Remove',
+  rename: 'Rename', inviteLink: 'Invite link (send it to friends you want in this pond):', copyInvite: 'Copy invite link', newLink: 'New link',
+  openTables: 'Open tables', noTables: 'No open tables right now.', openTable: 'Open a table for this pond', seatsN: '{n} seated',
+  weekGames: '{n} games this week.', members: 'Members', board: 'This month', winsH: 'Wins', gamesH: 'Games', noGamesYet: 'No games yet.',
+  allPonds: 'All ponds', leavePond: 'Leave pond', confirmLeave: 'Tap “Leave pond” again to confirm.', pondTableOf: 'Table for the pond {p}',
+  shopT: 'Shop', backs: 'Card backs', effectsBuy: 'Effect when you buy a card', effectsWin: 'Effect when you win', tables: 'Table designs',
+  equipped: 'In use', equip: 'Use', confirmBuy: 'Confirm · {n}', preview: 'Preview', bought: '{s} is yours.', saved: 'Saved.',
+  customBack: 'Your custom card back', backText: 'Text (optional, 12 max)', customTable: 'Your custom table', tableText: 'Table text (optional, 24 max)',
+  saveDesign: 'Save design', med_eyes: 'Frog eyes', med_frog: 'Frog', med_star: 'Star', med_none: 'None', style_table: 'Table', style_pond: 'Pond',
+  shopNote: 'Your card back is shown to everyone at your table. Your table design and effects are seen by everyone at tables you open.',
+  statsT: 'My stats', advStats: 'Full statistics', lockedHint: 'Unlock rounds won, best and average score, Mimics used, chips, buying, your longest weekly streak, favorite pond and your record against regular opponents.',
+  unlockStats: 'Unlock for {n}', st_games: 'Games played', st_wins: 'Wins', st_rate: 'Win rate', st_roundsWon: 'Rounds won', st_avg: 'Average score',
+  st_best: 'Best score', st_mimics: 'Mimics used', st_chipsKept: 'Chips kept', st_chipsBought: 'Chips bought', st_buysOn: 'Buys on your turn',
+  st_buysOff: 'Buys out of turn', st_streak: 'Longest weekly streak', st_favPond: 'Favorite pond', rivals: 'Regular opponents', st_youWon: 'You won', st_theyWon: 'They won',
+  buyChip: 'Buy a chip · 100 Lotus', buyChipT: 'Buy a chip', chipConfirm: 'Buy 1 extra chip for 100 Lotus? You can play it, but it never counts toward the end-of-game chip bonus. One per game.',
+  earned: 'You earned {n} Lotus in this game.', earnedNone: 'No Lotus this game (daily limits may apply).',
+  statusUntil: '{s} until {d}.', toward: '{n} of {m} Lotus earned in the last 30 days toward {s}.', topStatus: 'You’re at the top status.',
+  items: { default: 'Classic', 'back-sapphire': 'Sapphire', 'back-oxblood': 'Oxblood', 'back-amber': 'Amber star', 'back-midnight': 'Midnight frog', 'back-ivory': 'Ivory frog', 'back-custom': 'Custom card back',
+    'fx-buy-flies': 'Gold flies', 'fx-buy-ripple': 'Lotus ripple', 'fx-win-rain': 'Lotus rain', 'fx-win-fireworks': 'Gold fireworks',
+    'table-emerald': 'Emerald deco', 'table-midnight': 'Midnight', 'table-pond': 'Pond', 'table-custom': 'Custom table', stats: 'Full statistics' },
+  x: { generic: 'Something went wrong. Try again.', not_signed_in: 'Please sign in first.', not_enough: 'Not enough Lotus.', owned: 'You already have it.',
+    pond_limit: 'You can create up to 10 ponds.', bad_invite: 'That invite isn’t valid.', not_member: 'Only pond members can do that.', owner_only: 'Only the pond’s creator can do that.',
+    admin_only: 'Only the creator or an admin can do that.', not_allowed: 'Not allowed.', one_chip: 'Only one bought chip per game.', bad_game: 'This game can’t use Lotus.',
+    name_required: 'Choose a name first.', badEmail: 'Type a valid email.', badName: 'Please choose another name or text.', text_too_long: 'That text is too long.' }
+});
+Object.assign(TX.es, {
+  acctPitch: 'Inicia sesión para ganar Lotus, unirte a charcos con tus amigos y guardar tus estadísticas.', signIn: 'Iniciar sesión', signOut: 'Cerrar sesión',
+  email: 'Tu correo', sendLink: 'Enviarme un enlace para entrar', signinHint: 'Te enviaremos un enlace por correo. Ábrelo en este dispositivo para entrar. No necesitas contraseña.',
+  checkMail: 'Revisa tu correo {e} y abre el enlace en este dispositivo.', nameT: 'Elige tu nombre', nameHint: 'Así te verán los demás jugadores.', save: 'Guardar',
+  ponds: 'Charcos', shop: 'Tienda', stats: 'Mis estadísticas', inviteFriend: 'Invitar a alguien', inviteCopied: 'Enlace de invitación copiado. Ganas 100 Lotus cuando tu invitado termine su primer juego.',
+  pondsT: 'Tus charcos', pondsHint: 'Los charcos son grupos privados para jugar con tus amigos. Solo se entra por invitación.', noPonds: 'Todavía no estás en ningún charco.',
+  createPond: 'Crear un charco', createBtn: 'Crear', pondName: 'Nombre del charco', joinPond: 'Entrar con una invitación', inviteCodePh: 'Enlace o código de invitación', open: 'Abrir', membersN: '{n} miembros',
+  role_owner: 'Creador', role_admin: 'Admin', role_member: 'Miembro', makeAdmin: 'Hacer admin', makeMember: 'Hacer miembro', remove: 'Quitar',
+  rename: 'Cambiar nombre', inviteLink: 'Enlace de invitación (mándalo a quien quieras en este charco):', copyInvite: 'Copiar invitación', newLink: 'Nuevo enlace',
+  openTables: 'Mesas abiertas', noTables: 'No hay mesas abiertas ahora.', openTable: 'Abrir una mesa para este charco', seatsN: '{n} sentados',
+  weekGames: '{n} juegos esta semana.', members: 'Miembros', board: 'Este mes', winsH: 'Ganados', gamesH: 'Juegos', noGamesYet: 'Todavía no hay juegos.',
+  allPonds: 'Todos los charcos', leavePond: 'Salir del charco', confirmLeave: 'Toca “Salir del charco” otra vez para confirmar.', pondTableOf: 'Mesa del charco {p}',
+  shopT: 'Tienda', backs: 'Reversos de carta', effectsBuy: 'Efecto al comprar una carta', effectsWin: 'Efecto al ganar', tables: 'Diseños de mesa',
+  equipped: 'En uso', equip: 'Usar', confirmBuy: 'Confirmar · {n}', preview: 'Ver', bought: '{s} es tuyo.', saved: 'Guardado.',
+  customBack: 'Tu reverso personalizado', backText: 'Texto (opcional, máx. 12)', customTable: 'Tu mesa personalizada', tableText: 'Texto de la mesa (opcional, máx. 24)',
+  saveDesign: 'Guardar diseño', med_eyes: 'Ojos de rana', med_frog: 'Rana', med_star: 'Estrella', med_none: 'Ninguno', style_table: 'Mesa', style_pond: 'Charco',
+  shopNote: 'Todos en tu mesa ven tu reverso de carta. Tu diseño de mesa y tus efectos los ven todos en las mesas que abres.',
+  statsT: 'Mis estadísticas', advStats: 'Estadísticas completas', lockedHint: 'Desbloquea rondas ganadas, mejor puntaje y promedio, Mímicas usadas, fichas, compras, tu racha semanal más larga, tu charco favorito y tu historial contra tus rivales frecuentes.',
+  unlockStats: 'Desbloquear por {n}', st_games: 'Juegos', st_wins: 'Ganados', st_rate: 'Porcentaje de victorias', st_roundsWon: 'Rondas ganadas', st_avg: 'Puntaje promedio',
+  st_best: 'Mejor puntaje', st_mimics: 'Mímicas usadas', st_chipsKept: 'Fichas guardadas', st_chipsBought: 'Fichas compradas', st_buysOn: 'Compras en tu turno',
+  st_buysOff: 'Compras fuera de turno', st_streak: 'Racha semanal más larga', st_favPond: 'Charco favorito', rivals: 'Rivales frecuentes', st_youWon: 'Ganaste', st_theyWon: 'Ganó',
+  buyChip: 'Comprar una ficha · 100 Lotus', buyChipT: 'Comprar una ficha', chipConfirm: '¿Comprar 1 ficha extra por 100 Lotus? Puedes usarla, pero nunca cuenta para el bono de fichas al final. Una por juego.',
+  earned: 'Ganaste {n} Lotus en este juego.', earnedNone: 'Sin Lotus en este juego (puede haber límites diarios).',
+  statusUntil: '{s} hasta el {d}.', toward: '{n} de {m} Lotus ganados en los últimos 30 días para {s}.', topStatus: 'Tienes el estatus más alto.',
+  items: { default: 'Clásico', 'back-sapphire': 'Zafiro', 'back-oxblood': 'Burdeos', 'back-amber': 'Estrella ámbar', 'back-midnight': 'Rana medianoche', 'back-ivory': 'Rana marfil', 'back-custom': 'Reverso personalizado',
+    'fx-buy-flies': 'Moscas de oro', 'fx-buy-ripple': 'Onda de loto', 'fx-win-rain': 'Lluvia de lotos', 'fx-win-fireworks': 'Fuegos de oro',
+    'table-emerald': 'Esmeralda deco', 'table-midnight': 'Medianoche', 'table-pond': 'Charco', 'table-custom': 'Mesa personalizada', stats: 'Estadísticas completas' },
+  x: { generic: 'Algo salió mal. Intenta de nuevo.', not_signed_in: 'Primero inicia sesión.', not_enough: 'No tienes suficientes Lotus.', owned: 'Ya lo tienes.',
+    pond_limit: 'Puedes crear hasta 10 charcos.', bad_invite: 'Esa invitación no es válida.', not_member: 'Solo los miembros del charco pueden hacer eso.', owner_only: 'Solo quien creó el charco puede hacer eso.',
+    admin_only: 'Solo el creador o un admin pueden hacer eso.', not_allowed: 'No permitido.', one_chip: 'Solo una ficha comprada por juego.', bad_game: 'Este juego no puede usar Lotus.',
+    name_required: 'Primero elige un nombre.', badEmail: 'Escribe un correo válido.', badName: 'Elige otro nombre o texto.', text_too_long: 'Ese texto es demasiado largo.' }
+});
+
 const U = { lang:'en', tok:0, buying:false, buyWait:2200, G:null, viewer:null, sel:new Set(), stage:{}, busy:false, setup:null, speed:650, net:null, lobby:null };
 try { const l = localStorage.getItem('frosk-lang'); if (l === 'es' || l === 'en') U.lang = l; else if ((navigator.language||'').startsWith('es')) U.lang = 'es'; } catch (e) {}
 const $ = id => document.getElementById(id);
@@ -560,7 +712,7 @@ function cardHTML(c, cls = '', attrs = '') {
   }
   return `<button class="card ${cls}" ${attrs} ${label}><span class="rk">${c.r}${famIcon(c.s)}</span><span class="art">${pipsSVG(c.r, c.s)}</span></button>`;
 }
-const backHTML = (attrs = '') => `<button class="card back" ${attrs}>${DECK.back}</button>`;
+const backHTML = (attrs = '', cfg) => `<button class="card back" ${attrs}>${cfg ? backSVG(cfg) : DECK.back}</button>`;
 
 function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.add('hidden'), 2600); }
 function errMsg(r, a) { if (!r.ok) toast(fill(TX[U.lang].e[r.err] || r.err, a)); return r.ok; }
@@ -607,6 +759,7 @@ function renderSetup() {
   $('langS').innerHTML = langHTML();
   $('addP').disabled = U.setup.length >= 8;
   $('plist').innerHTML = U.setup.map((p, i) => `<div class="row"><input id="pn${i}" value="${esc(p.name)}" maxlength="14" aria-label="${t('player')} ${i + 1}" data-i="${i}" class="pname"><select id="pt${i}" data-i="${i}" class="ptype"><option value="h" ${p.ai ? '' : 'selected'}>${t('human')}</option><option value="a" ${p.ai ? 'selected' : ''}>${t('ai')}</option></select><button class="x" data-act="rmP" data-i="${i}" ${U.setup.length <= 2 ? 'disabled' : ''} aria-label="Remove">✕</button></div>`).join('');
+  renderAcct();
   $('fan').innerHTML = [{ r: 11, s: 1 }, { r: 12, s: 3 }, { r: 0, s: -1 }, { r: 13, s: 2 }].map((c, i) => cardHTML(c, '', `style="--cw:60px;--rot:${(i - 1.5) * 9}deg" tabindex="-1"`)).join('');
 }
 
@@ -640,9 +793,10 @@ function render() {
   $('roundP').textContent = t('round', { r: G.round + 1 });
   $('goalP').textContent = goalText(G.round);
   $('langG').innerHTML = langHTML(); $('rulesG').textContent = t('rules'); $('quitG').textContent = t('quit');
-  $('opps').innerHTML = G.players.map((P, i) => i === U.viewer ? '' : `<div class="opp ${i === G.cur ? 'turn' : ''}"><div class="oh"><b>${esc(nm(i))}</b>${i === G.dealer ? `<span class="tag d">${t('dealer')}</span>` : ''}${P.ai ? `<span class="tag">${t('ai')}</span>` : ''}</div><div class="os">${t('cards', { n: P.hand.length })} · ${t('chips', { n: P.chips })} · ${t('pts', { n: P.score })}</div>${passMode() && !P.ai && canBuyOff(i) ? `<button class="btn hot sm" data-act="buyOff" data-p="${i}">${t('buyOff')}</button>` : ''}${meldsHTML(i)}</div>`).join('');
+  $('opps').innerHTML = G.players.map((P, i) => i === U.viewer ? '' : `<div class="opp ${i === G.cur ? 'turn' : ''}"><div class="oh"><b>${esc(nm(i))}</b>${P.card ? badges(P.card.tier, P.card.legend) : ''}${i === G.dealer ? `<span class="tag d">${t('dealer')}</span>` : ''}${P.ai ? `<span class="tag">${t('ai')}</span>` : ''}<span class="mb" aria-hidden="true">${backSVG(backCfgFrom(P.card && P.card.settings))}</span></div><div class="os">${t('cards', { n: P.hand.length })} · ${t('chips', { n: P.chips })} · ${t('pts', { n: P.score })}</div>${passMode() && !P.ai && canBuyOff(i) ? `<button class="btn hot sm" data-act="buyOff" data-p="${i}">${t('buyOff')}</button>` : ''}${meldsHTML(i)}</div>`).join('');
   const mt = myTurn() && G.phase === 'draw', up = faceUp(G), Pc = G.players[G.cur], mtUp = mt && !Pc.down && !G.upLocked;
-  $('pileC').innerHTML = backHTML(`data-act="pile" data-dbl="1" ${mt ? '' : 'disabled'} style="${mt ? 'outline:3px solid var(--lime);outline-offset:3px' : ''}" aria-label="${t('drawPile')}"`);
+  $('pileC').innerHTML = backHTML(`data-act="pile" data-dbl="1" ${mt ? '' : 'disabled'} style="${mt ? 'outline:3px solid var(--lime);outline-offset:3px' : ''}" aria-label="${t('drawPile')}"`, G.backCfg);
+  applyTable(G.tableCfg); fxCheck(G);
   $('pileT').textContent = t('pile', { n: G.stockN ?? G.stock.length, d: G.decks });
   $('upC').innerHTML = up ? cardHTML(up, mtUp ? 'can' : '', `data-act="up" data-dbl="1" ${mtUp ? '' : 'disabled'}`) : '<div class="empty"></div>';
   $('upT').textContent = buyAvailable(G) ? t('upOpen') : t('up');
@@ -671,7 +825,8 @@ function renderMe() {
   if (mine && G.phase === 'play') acts += `<button class="btn" data-act="discard" ${U.sel.size === 1 && !inG.has([...U.sel][0]) ? '' : 'disabled'}>${t('discard')}</button>`;
   const canAdd = selFree.length > 0;
   const stage = gs.length ? `<div class="stage">${gs.map((g, k) => `<div class="meld ${canAdd ? 'add' : ''}" data-act="addTo" data-k="${k}" role="button" tabindex="0">${g.map(id => { const c = P.hand.find(x => x.id === id); return cardHTML(c, fresh.has(id) ? 'new' : '', 'tabindex="-1"'); }).join('')}<button class="x" data-act="ungroup" data-k="${k}" aria-label="Undo">✕</button></div>`).join('')}</div>` : '';
-  el.innerHTML = `<div class="meh"><h3>${esc(nm(i))}</h3>${i === G.dealer ? `<span class="tag d">${t('dealer')}</span>` : ''}<span class="pill">${t('cards', { n: P.hand.length })}</span><span class="pill">${t('chips', { n: P.chips })}</span><span class="pill">${t('pts', { n: P.score })}</span></div>${P.down ? meldsHTML(i) : ''}${stage}<div class="hand">${hand.map(c => cardHTML(c, (U.sel.has(c.id) ? 'sel ' : '') + (fresh.has(c.id) ? 'new' : ''), `data-act="card" data-id="${c.id}" data-dbl="1" ${org ? '' : 'disabled'}`)).join('')}</div><div class="acts">${acts}</div><p class="hint">${esc(hint)}</p>`;
+  if (U.me && G.gameId && P.uid === U.me.id && !P.boughtChip && (G.phase === 'draw' || G.phase === 'play')) acts += `<button class="btn" data-act="buyChip">${LOTUS_SVG} ${t('buyChip')}</button>`;
+  el.innerHTML = `<div class="meh"><h3>${esc(nm(i))}</h3>${P.card ? badges(P.card.tier, P.card.legend) : ''}${i === G.dealer ? `<span class="tag d">${t('dealer')}</span>` : ''}<span class="pill">${t('cards', { n: P.hand.length })}</span><span class="pill">${t('chips', { n: P.chips })}</span><span class="pill">${t('pts', { n: P.score })}</span></div>${P.down ? meldsHTML(i) : ''}${stage}<div class="hand">${hand.map(c => cardHTML(c, (U.sel.has(c.id) ? 'sel ' : '') + (fresh.has(c.id) ? 'new' : ''), `data-act="card" data-id="${c.id}" data-dbl="1" ${org ? '' : 'disabled'}`)).join('')}</div><div class="acts">${acts}</div><p class="hint">${esc(hint)}</p>`;
 }
 
 // ---------- flow ----------
@@ -773,7 +928,7 @@ function resultsHTML(G) {
 function finalHTML(G) {
   const S = standings(G), c = TX[U.lang].fcol;
   const rows = S.map((s, k) => `<tr class="${k === 0 ? 'win' : ''}"><td>${esc(nm(s.i))}</td><td>${s.score}</td><td>${s.chips} × 50 = ${s.chipPts}</td><td>${s.total}</td></tr>`).join('');
-  return `<h2>${t('finT')}</h2><p class="win" style="font-size:24px">${esc(ty('wins', S[0].i, { p: nm(S[0].i) }))}</p><div class="tw"><table><thead><tr>${c.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<h2>${t('finT')}</h2><p class="win" style="font-size:24px">${esc(ty('wins', S[0].i, { p: nm(S[0].i) }))}</p><div class="tw"><table><thead><tr>${c.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>${G.gameId ? '<p id="awardsLine" class="awards"></p>' : ''}`;
 }
 async function roundEnd() {
   const G = U.G, last = G.round >= GOALS.length - 1;
@@ -784,26 +939,33 @@ async function roundEnd() {
   advance();
 }
 async function finalScreen() {
-  const G = U.G;
+  const G = U.G, W = standings(G)[0], ws = G.players[W.i]?.card?.settings;
+  if (ws && ws.fxWin) playFx(ws.fxWin);
+  if (G.gameId && (!U.net || U.net.role === 'host')) submitResult(G).then(aw => { if (aw) { showAwards(aw); if (U.net) netSend({ t: 'awards', a: aw }); } });
   const v = await modal(finalHTML(G), [{ label: t('newG'), val: 'new' }, { label: t('again'), val: 'again', cls: 'pri' }]);
-  if (v === 'again') startGame(G.players.map(p => ({ name: p.name, ai: p.ai, net: p.net, cid: p.cid }))); else { leaveNet(); toSetup(); }
+  if (v === 'again') beginGame(G.players.map(p => ({ name: p.name, ai: p.ai, net: p.net, cid: p.cid, uid: p.uid })), G.pondId); else { leaveNet(); toSetup(); }
 }
-function startGame(players) {
-  U.G = newGame(players); U.sel.clear(); U.stage = {};
+function startGame(players, meta, pond) {
+  U.G = newGame(players, meta && meta.seed); U.sel.clear(); U.stage = {};
+  const G = U.G; G.gameId = meta ? meta.id : null; G.pondId = pond || null;
+  G.hostSeat = U.net ? Math.max(0, G.players.findIndex(p => p.cid === CID)) : Math.max(0, G.players.findIndex(p => !p.ai));
+  if (!meta) G.acts = null; // unrated game: nothing to verify
+  attachCards(G); if (meta) joinRated(G, G.hostSeat);
   U.viewer = passMode() ? null : homeSeat();
   $('setup').classList.add('hidden'); $('lobby').classList.add('hidden'); $('game').classList.remove('hidden');
   advance();
 }
-function toSetup() { U.G = null; U.lobby = null; $('lobby').classList.add('hidden'); $('game').classList.add('hidden'); $('setup').classList.remove('hidden'); renderSetup(); }
+function toSetup() { applyTable(null); U.G = null; U.lobby = null; $('lobby').classList.add('hidden'); $('game').classList.add('hidden'); $('setup').classList.remove('hidden'); renderSetup(); }
 
 // ---------- human actions ----------
 async function act(a, d, dbl) {
+  if (SOCIAL_ACTS.has(a)) return socialAct(a, d || {});
   const G = U.G;
-  if (a === 'lang') { U.lang = d.l; try { localStorage.setItem('frosk-lang', U.lang); } catch (e) {} document.documentElement.lang = U.lang; if (U.setup) U.setup.forEach((p, i) => { if (i === 0 && (p.name === 'You' || p.name === 'Tú')) p.name = t('you'); }); renderSetup(); render(); if (U.lobby && !U.G) renderLobby(); return; }
+  if (a === 'lang') { U.lang = d.l; try { localStorage.setItem('frosk-lang', U.lang); } catch (e) {} document.documentElement.lang = U.lang; if (U.setup) U.setup.forEach((p, i) => { if (i === 0 && (p.name === 'You' || p.name === 'Tú')) p.name = t('you'); }); renderSetup(); render(); if (U.lobby && !U.G) renderLobby(); if (U.panel) drawPanel(); return; }
   if (a === 'rules') return rulesModal();
   if (a === 'addP') { if (U.setup.length < 8) U.setup.push({ name: t('player') + ' ' + (U.setup.length + 1), ai: true }); return renderSetup(); }
   if (a === 'rmP') { U.setup.splice(+d.i, 1); return renderSetup(); }
-  if (a === 'start') { const ps = U.setup.map((p, i) => ({ name: (p.name || '').trim() || t('player') + ' ' + (i + 1), ai: p.ai })); return startGame(ps); }
+  if (a === 'start') { const ps = U.setup.map((p, i) => ({ name: (p.name || '').trim() || t('player') + ' ' + (i + 1), ai: p.ai })); const fh = ps.findIndex(p => !p.ai); if (U.me && fh >= 0) ps[fh].uid = U.me.id; return beginGame(ps, null); }
   if (a === 'quit') { const y = await modal(`<h2>${t('confirmQuit')}</h2>`, [{ label: t('no'), val: false }, { label: t('yes'), val: true, cls: 'hot' }]); if (y) { leaveNet(); toSetup(); } return; }
   if (a === 'create') return createTable();
   if (a === 'join') return joinTable();
@@ -816,7 +978,8 @@ async function act(a, d, dbl) {
   if (a === 'kick' && U.net?.role === 'host') { const [k] = U.lobby.list.splice(+d.i, 1); if (k && !k.ai) netSend({ t: 'full', to: k.cid }); sendLobby(); return renderLobby(); }
   if (a === 'startOn' && U.net?.role === 'host' && U.lobby.list.length >= 2) {
     U.lobby.started = true; sendLobby();
-    return startGame(U.lobby.list.map(p => ({ name: p.name, ai: !!p.ai, net: !p.ai && p.cid !== CID, cid: p.cid })));
+    const pond = U.lobby.pond || null; stopAd();
+    return beginGame(U.lobby.list.map(p => ({ name: p.name, ai: !!p.ai, net: !p.ai && p.cid !== CID, cid: p.cid, uid: p.ai ? null : (p.cid === CID ? (U.me && U.me.id) : p.uid) || null })), pond);
   }
   if (!G) return;
   if (a === 'buyOff') { const b = +d.p; if (U.net) return move({ k: 'buyOff' }); if (canBuyOff(b) && !G.players[b].ai) await requestBuy(b); return; }
@@ -869,6 +1032,7 @@ function applyMove(p, m) {
   const G = U.G; let r;
   if (!G || p < 0 || !m) return err('notNow');
   if (m.k === 'buyOff') { if (canBuyOff(p) && !G.players[p].ai) requestBuy(p); return ok(); }
+  if (m.k === 'chip') { r = buyChip(G, p); if (r.ok) render(); return r; }
   if (U.busy || U.buying) return err('notNow');
   if (m.k === 'up') r = takeFaceUp(G, p);
   else if (m.k === 'pile') r = drawPile(G, p);
@@ -890,7 +1054,7 @@ const AI_NAMES = ['Don Sapo', 'La Rana', 'Sr. Croac', 'Doña Charca', 'El Renacu
 const onlineOn = () => !!(ONLINE.url && ONLINE.key) && !window.claude;
 const cleanName = s => String(s || '').replace(/[<>&"]/g, '').trim().slice(0, 14);
 const tableLink = () => location.origin + location.pathname + '#' + (U.lobby?.code || '');
-function myName() { const n = cleanName($('onName').value); if (n) try { localStorage.setItem('frosk-name', n); } catch (e) {} return n; }
+function myName() { const n = cleanName($('onName').value || (U.me && U.me.name)); if (n) try { localStorage.setItem('frosk-name', n); } catch (e) {} return n; }
 function newCode() { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let c = ''; for (let i = 0; i < 5; i++) c += A[Math.floor(Math.random() * A.length)]; return c; }
 function loadSB() {
   if (window.supabase) return Promise.resolve();
@@ -899,7 +1063,7 @@ function loadSB() {
 let SB = null, beat = null;
 function netSend(p) { try { U.net?.ch.send({ type: 'broadcast', event: 'm', payload: { ...p, from: CID } }); } catch (e) {} }
 async function connect(code, role, name) {
-  try { await loadSB(); SB = SB || window.supabase.createClient(ONLINE.url, ONLINE.key); } catch (e) { return false; }
+  try { await sb(); } catch (e) { return false; }
   const ch = SB.channel('frosk-' + code, { config: { broadcast: { self: false }, presence: { key: CID } } });
   U.net = { role, code, ch, name, seen: new Set() };
   ch.on('broadcast', { event: 'm' }, ({ payload }) => onNet(payload || {}));
@@ -916,14 +1080,15 @@ async function connect(code, role, name) {
 function leaveNet() {
   const N = U.net; if (!N) return;
   netSend({ t: N.role === 'host' ? 'closed' : 'bye' });
-  clearInterval(beat); clearTimeout(N.helloT); U.net = null; U.lobby = null;
+  stopAd(); clearInterval(beat); clearTimeout(N.helloT); U.net = null; U.lobby = null;
   setTimeout(() => { try { SB.removeChannel(N.ch); } catch (e) {} }, 300);
 }
-async function createTable() {
+async function createTable(pondId, pondName) {
   const name = myName(); if (!name) return toast(t('needName'));
   const code = newCode(); toast(t('connecting'));
   if (!(await connect(code, 'host', name))) { leaveNet(); return toast(t('netFail')); }
-  U.lobby = { code, host: CID, list: [{ cid: CID, name }] };
+  U.lobby = { code, host: CID, list: [{ cid: CID, name, uid: U.me ? U.me.id : null }], pond: typeof pondId === 'string' ? pondId : null, pondName: pondName || null };
+  if (U.lobby.pond) advertise(U.lobby.pond);
   beat = setInterval(() => { if (!U.net) return; if (U.G) queueSync(); else sendLobby(); }, 4000); // resend: lost messages heal
   showLobby();
 }
@@ -933,7 +1098,7 @@ async function joinTable(codeIn) {
   toast(t('connecting'));
   if (!(await connect(code, 'guest', name))) { leaveNet(); return toast(t('netFail')); }
   U.lobby = { code, host: null, list: [] }; showLobby();
-  netSend({ t: 'hello', name });
+  netSend({ t: 'hello', name, uid: U.me ? U.me.id : null });
   U.net.helloT = setTimeout(() => { if (U.net && !U.lobby?.host) { leaveNet(); toSetup(); toast(t('noTable')); } }, 8000);
 }
 function showLobby() { $('toast').classList.add('hidden'); $('setup').classList.add('hidden'); $('game').classList.add('hidden'); $('lobby').classList.remove('hidden'); renderLobby(); }
@@ -944,16 +1109,16 @@ function renderLobby() {
   const foot = host
     ? `<div class="opts"><button class="btn" data-act="addAI" ${L.list.length >= 8 ? 'disabled' : ''}>${t('addAI')}</button><button class="btn pri" data-act="startOn" ${L.list.length < 2 ? 'disabled' : ''}>${t('startOn')}</button></div>`
     : `<p class="hint">${esc(L.host ? t('waitHost', { p: hostName }) : t('connecting'))}</p>`;
-  $('lobby').innerHTML = `<div class="row" style="justify-content:space-between"><h2>${t('lobbyT')}</h2><div class="lang">${langHTML()}</div></div><div class="code">${esc(L.code)}</div><p class="hint">${t('shareHint')}</p><div class="opts"><button class="btn" data-act="copyLink">${t('copy')}</button></div><p class="link">${esc(tableLink())}</p><ul>${list}</ul>${foot}<div class="opts"><button class="btn" data-act="leave">${t('leave')}</button></div>`;
+  $('lobby').innerHTML = `<div class="row" style="justify-content:space-between"><h2>${t('lobbyT')}</h2><div class="lang">${langHTML()}</div></div>${L.pondName ? `<p class="hint">${esc(t('pondTableOf', { p: L.pondName }))}</p>` : ''}<div class="code">${esc(L.code)}</div><p class="hint">${t('shareHint')}</p><div class="opts"><button class="btn" data-act="copyLink">${t('copy')}</button></div><p class="link">${esc(tableLink())}</p><ul>${list}</ul>${foot}<div class="opts"><button class="btn" data-act="leave">${t('leave')}</button></div>`;
 }
-function sendLobby() { if (U.net?.role === 'host' && U.lobby) netSend({ t: 'lobby', l: U.lobby }); }
+function sendLobby() { if (U.net?.role === 'host' && U.lobby) { netSend({ t: 'lobby', l: U.lobby }); updateAd(); } }
 let syncQ = false;
 function queueSync() {
   if (syncQ || U.net?.role !== 'host') return; syncQ = true;
   setTimeout(() => {
     syncQ = false; const G = U.G; if (!G || U.net?.role !== 'host') return;
     const top = faceUp(G); // the pile itself never leaves the host
-    netSend({ t: 'state', s: { G: { ...G, stock: [], stockN: G.stock.length, discard: top ? [top] : [] }, busy: U.busy, buying: U.buying } });
+    netSend({ t: 'state', s: { G: { ...G, stock: [], stockN: G.stock.length, discard: top ? [top] : [], acts: null }, busy: U.busy, buying: U.buying } });
   }, 0);
 }
 function onNet(m) {
@@ -963,7 +1128,7 @@ function onNet(m) {
     if (m.t === 'hello') {
       if (L.list.some(p => p.cid === m.from)) return sendLobby();
       if (U.G || L.started || L.list.length >= 8) return netSend({ t: 'full', to: m.from });
-      L.list.push({ cid: m.from, name: cleanName(m.name) || t('player') + ' ' + (L.list.length + 1) }); sendLobby(); renderLobby();
+      L.list.push({ cid: m.from, name: cleanName(m.name) || t('player') + ' ' + (L.list.length + 1), uid: UUID.test(m.uid || '') ? m.uid : null }); sendLobby(); renderLobby();
     } else if (m.t === 'bye') {
       if (!U.G) { L.list = L.list.filter(p => p.cid !== m.from); sendLobby(); renderLobby(); } else dropSeat(m.from);
     } else if (m.t === 'act' && U.G) {
@@ -982,6 +1147,7 @@ function onNet(m) {
   } else if (m.t === 'full') { leaveNet(); toSetup(); toast(t('full')); }
   else if (m.t === 'closed') { if (U.G?.phase === 'gameEnd') { leaveNet(); return; } leaveNet(); toSetup(); toast(t('hostLeft')); }
   else if (m.t === 'state') applyState(m.s);
+  else if (m.t === 'awards') showAwards(m.a);
   else if (m.t === 'err') toast(fill(TX[U.lang].e[m.e] || m.e, m.a));
   else if (m.t === 'ask') { N.askId = m.id; ask(askHTML(m.q), askBtns(m.q)).then(v => { if (N.askId === m.id) { N.askId = null; netSend({ t: 'answer', id: m.id, v }); } }); }
   else if (m.t === 'askEnd') { if (N.askId === m.id && askResolve) { N.askId = null; askResolve(0); } }
@@ -990,6 +1156,7 @@ function applyState(s) {
   if (!s?.G?.players) return;
   const first = !U.G; U.G = s.G; U.busy = !!s.busy; U.buying = !!s.buying; U.viewer = homeSeat();
   if (U.viewer < 0) { leaveNet(); toSetup(); return toast(t('full')); }
+  if (U.G.gameId) joinRated(U.G, U.viewer);
   if (first) { $('lobby').classList.add('hidden'); $('setup').classList.add('hidden'); $('game').classList.remove('hidden'); U.stage = {}; U.sel.clear(); }
   const ph = U.G.phase;
   if (ph !== U.lastPhase) {
@@ -1013,6 +1180,381 @@ function onPeers(st) {
     else gone.forEach(dropSeat);
   } else if (U.lobby?.host && gone.includes(U.lobby.host)) { if (U.G?.phase === 'gameEnd') return leaveNet(); leaveNet(); toSetup(); toast(t('hostLeft')); }
 }
+// ===== ACCOUNTS, PONDS, LOTUS, SHOP, STATUS (web version; needs the online connection) =====
+const LOTUS_SVG = '<svg class="lt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 C9.4 7.2 9.4 12 12 16 C14.6 12 14.6 7.2 12 3.5Z M3.5 8.5 C3.8 13.4 7 16.6 12 16.8 C9 14.6 6.8 11.8 3.5 8.5Z M20.5 8.5 C17.2 11.8 15 14.6 12 16.8 C17 16.6 20.2 13.4 20.5 8.5Z M1.8 14.6 C4.6 17.8 8.6 19 12 17.4 C8.4 17.2 5 16.2 1.8 14.6Z M22.2 14.6 C19 16.2 15.6 17.2 12 17.4 C15.4 19 19.4 17.8 22.2 14.6Z" fill="currentColor"/></svg>';
+const TIERN = { star: 'Frog Star', pro: 'Frog Pro', legend: 'Frog Legend' };
+const TIERS = [['star', 1000], ['pro', 3000], ['legend', 7500]];
+const BAD_WORDS = /(fuck|shit|bitch|cunt|nigg|puta|puto|pendej|verga|chinga|mierda|cabr[oó]n|culer|jot[oa]|maric|zorra|whore|slut)/i;
+const isClean = s => !BAD_WORDS.test(String(s || ''));
+const fmt = n => Number(n || 0).toLocaleString(U.lang === 'es' ? 'es-MX' : 'en-US');
+const ls = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+async function sb() {
+  await loadSB();
+  if (!SB) SB = window.supabase.createClient(ONLINE.url, ONLINE.key, { auth: { persistSession: true, detectSessionInUrl: true, autoRefreshToken: true } });
+  return SB;
+}
+async function rpc(fn, args) {
+  const c = await sb(); const { data, error } = await c.rpc(fn, args || {});
+  if (error) throw new Error(error.message);
+  return data;
+}
+const errText = e => { const k = String(e && e.message || e).split(':')[0]; return TX[U.lang].x[k] || TX[U.lang].x.generic; };
+
+// ---------- status helpers ----------
+function monthLabel(d) {
+  const dt = new Date(String(d).slice(0, 10) + 'T12:00:00');
+  return dt.toLocaleDateString(U.lang === 'es' ? 'es-MX' : 'en-US', { month: 'short', year: 'numeric' });
+}
+function badges(tier, lg) {
+  let h = tier ? `<span class="tier t-${tier}">${TIERN[tier]}</span>` : '';
+  if (lg && lg.last) h += `<span class="legend">Frog Legend · ${esc(monthLabel(lg.last))}${lg.count > 1 ? ' ×' + lg.count : ''}</span>`;
+  return h;
+}
+const legendOf = me => me && me.legend && me.legend.length ? { last: me.legend[me.legend.length - 1], count: me.legend.length } : null;
+function statusLine() {
+  const me = U.me; if (!me) return '';
+  const next = TIERS.find(([k]) => tier_rank(k) > tier_rank(me.tier));
+  const until = me.until ? new Date(String(me.until).length === 10 ? me.until + 'T12:00' : me.until).toLocaleDateString(U.lang === 'es' ? 'es-MX' : 'en-US', { day: 'numeric', month: 'short' }) : '';
+  let s = me.tier ? t('statusUntil', { s: TIERN[me.tier], d: until }) + ' ' : '';
+  s += next ? t('toward', { n: fmt(me.base30), m: fmt(next[1]), s: TIERN[next[0]] }) : t('topStatus');
+  return `<p class="hint">${esc(s)}</p>`;
+}
+function tier_rank(k) { return k === 'star' ? 1 : k === 'pro' ? 2 : k === 'legend' ? 3 : 0; }
+
+// ---------- card backs and table designs ----------
+const BACKS = {
+  default: { bg: '#0f3d2e', line: '#c9a24a', med: 'eyes' },
+  'back-sapphire': { bg: '#1b2a4a', line: '#c9a24a', med: 'eyes' },
+  'back-oxblood': { bg: '#5e1a28', line: '#c9a24a', med: 'eyes' },
+  'back-amber': { bg: '#4a3410', line: '#e2c27a', med: 'star' },
+  'back-midnight': { bg: '#121212', line: '#c9a24a', med: 'frog' },
+  'back-ivory': { bg: '#f3ead6', line: '#9c7a2c', med: 'frog' },
+};
+const BACK_COLORS = ['#0f3d2e', '#1b2a4a', '#5e1a28', '#4a3410', '#121212', '#f3ead6', '#3e1d47', '#0e4a4f'];
+const FONTS = { bodoni: "'Bodoni Moda',Georgia,serif", jost: "Jost,'Baloo 2',sans-serif", baloo: "'Baloo 2',system-ui,sans-serif" };
+function backCfgFrom(s) {
+  s = s || {};
+  if (s.back === 'back-custom' && s.backCustom) {
+    const c = s.backCustom, light = c.bg === '#f3ead6';
+    return { bg: BACK_COLORS.includes(c.bg) ? c.bg : '#0f3d2e', line: light ? '#9c7a2c' : '#c9a24a', med: c.med || 'eyes', font: FONTS[c.font] ? c.font : 'bodoni', text: String(c.text || '').slice(0, 12) };
+  }
+  return BACKS[s.back] || BACKS.default;
+}
+function backSVG(cfg) {
+  const L = cfg.line, B = cfg.bg, x = 125, y = 175;
+  const fan = (cx, cy, r) => [0.35, 0.65, 1].map(k => `<path d="M${cx} ${cy + (cy < 175 ? r * k : -r * k)} A${r * k} ${r * k} 0 0 ${cx < 125 === cy < 175 ? 0 : 1} ${cx + (cx < 125 ? r * k : -r * k)} ${cy}" stroke="${L}" stroke-width=".9" fill="none"/>`).join('');
+  let med = '';
+  if (cfg.med === 'eyes') med = [-16, 16].map(dx => `<circle cx="${x + dx}" cy="${y}" r="12" fill="#2f6e4e" stroke="${L}" stroke-width="1.4"/><circle cx="${x + dx}" cy="${y}" r="8" fill="#d8b25a" stroke="${L}" stroke-width="1.1"/><rect x="${x + dx - 5.4}" y="${y - 1.2}" width="10.8" height="2.4" rx="1.2" fill="#141414"/>`).join('');
+  else if (cfg.med === 'frog') med = `<use href="#frog" x="${x - 34}" y="${y - 33}" width="68" height="65"/>`;
+  else if (cfg.med === 'star') med = `<path d="M${x} ${y - 24} L${x + 6} ${y - 7} L${x + 24} ${y - 6} L${x + 10} ${y + 5} L${x + 15} ${y + 22} L${x} ${y + 12} L${x - 15} ${y + 22} L${x - 10} ${y + 5} L${x - 24} ${y - 6} L${x - 6} ${y - 7}Z" fill="${L}"/>`;
+  const txt = cfg.text ? `<text x="${x}" y="70" text-anchor="middle" font-family="${FONTS[cfg.font] || FONTS.bodoni}" font-size="24" font-weight="700" fill="${L}">${esc(cfg.text)}</text><text x="${x}" y="70" transform="rotate(180 ${x} ${y})" text-anchor="middle" font-family="${FONTS[cfg.font] || FONTS.bodoni}" font-size="24" font-weight="700" fill="${L}">${esc(cfg.text)}</text>` : '';
+  return `<svg viewBox="0 0 250 350" aria-hidden="true"><rect width="250" height="350" rx="14" fill="${B}"/><rect x="10" y="10" width="230" height="330" rx="8" fill="none" stroke="${L}" stroke-width="1.4"/><rect x="15" y="15" width="220" height="320" rx="5" fill="none" stroke="${L}" stroke-width=".6"/>${fan(15, 15, 70)}${fan(235, 15, 70)}${fan(15, 335, 70)}${fan(235, 335, 70)}<path d="M${x} ${y - 80} L${x + 65} ${y} L${x} ${y + 80} L${x - 65} ${y}Z" fill="${B}" stroke="${L}" stroke-width="1.4"/><path d="M${x} ${y - 67} L${x + 54} ${y} L${x} ${y + 67} L${x - 54} ${y}Z" fill="none" stroke="${L}" stroke-width=".6"/>${med}${txt}</svg>`;
+}
+const TABLES = {
+  default: null,
+  'table-emerald': { bg: '#0c2a20', felt: '#174a37', gold: true },
+  'table-midnight': { bg: '#0d1116', felt: '#1c2530', gold: true },
+  'table-pond': { bg: '#0b3a3e', felt: '#11545a', pond: true },
+};
+const TABLE_COLORS = ['#174a37', '#1c2530', '#11545a', '#4a1f2a', '#2a2a4a', '#4a3a1a'];
+function tableCfgFrom(s) {
+  s = s || {};
+  if (s.table === 'table-custom' && s.tableCustom) {
+    const c = s.tableCustom, felt = TABLE_COLORS.includes(c.felt) ? c.felt : '#174a37';
+    return { bg: '#0b1a14', felt, pond: c.style === 'pond', gold: c.style !== 'pond', text: String(c.text || '').slice(0, 24) };
+  }
+  return TABLES[s.table] || null;
+}
+function applyTable(cfg) {
+  const g = $('game'), tb = document.querySelector('.table'); if (!g || !tb) return;
+  g.style.background = cfg ? cfg.bg : '';
+  tb.style.background = cfg ? `radial-gradient(ellipse at 30% 50%, ${cfg.felt}, transparent 75%)` : '';
+  tb.classList.toggle('pondstyle', !!(cfg && cfg.pond)); tb.classList.toggle('goldstyle', !!(cfg && cfg.gold));
+  let w = $('tableText');
+  if (cfg && cfg.text) { if (!w) { w = document.createElement('div'); w.id = 'tableText'; tb.appendChild(w); } w.textContent = cfg.text; }
+  else if (w) w.remove();
+}
+
+// ---------- effects (seen by everyone at the table) ----------
+const FX_FLY = '<svg viewBox="-8 -8 16 16" aria-hidden="true"><ellipse cx="-3.4" cy="-2.6" rx="4.4" ry="2.2" fill="none" stroke="#e2c27a" stroke-width="1" transform="rotate(-30 -3.4 -2.6)"/><ellipse cx="3.4" cy="-2.6" rx="4.4" ry="2.2" fill="none" stroke="#e2c27a" stroke-width="1" transform="rotate(30 3.4 -2.6)"/><ellipse cx="0" cy="1.6" rx="2.4" ry="3.6" fill="#e2c27a"/><circle cx="0" cy="-2.6" r="1.8" fill="#e2c27a"/></svg>';
+function playFx(id) {
+  const el = $('fx'); if (!el || !id || id === 'default') return;
+  let h = '';
+  if (id === 'fx-buy-flies') h = Array.from({ length: 14 }, (_, i) => { const a = i / 14 * 6.283, d = 130 + (i % 3) * 45; return `<i class="fly" style="--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d)}px;animation-delay:${(i % 4) * 50}ms">${FX_FLY}</i>`; }).join('');
+  else if (id === 'fx-buy-ripple') h = [0, 1, 2].map(i => `<i class="ring" style="animation-delay:${i * 180}ms"></i>`).join('') + LOTUS_SVG;
+  else if (id === 'fx-win-rain') h = Array.from({ length: 28 }, (_, i) => `<i class="drop" style="left:${(i * 37) % 100}%;animation-delay:${(i * 53) % 700}ms">${LOTUS_SVG}</i>`).join('');
+  else if (id === 'fx-win-fireworks') h = [[30, 30], [70, 26], [50, 52], [22, 64], [78, 62]].map(([x, y], k) => `<i class="burst" style="left:${x}%;top:${y}%;animation-delay:${k * 160}ms">${Array.from({ length: 12 }, (_, j) => `<b style="transform:rotate(${j * 30}deg)"></b>`).join('')}</i>`).join('');
+  el.innerHTML = `<div class="fxw ${id}">${h}</div>`;
+  clearTimeout(playFx.t); playFx.t = setTimeout(() => { el.innerHTML = ''; }, 2000);
+}
+function fxCheck(G) {
+  const key = G.gameId || G.seed || 'local', n = G.logN || 0;
+  if (U.fxKey !== key || U.fxN === undefined || n < U.fxN) { U.fxKey = key; U.fxN = n; return; }
+  const k = Math.min(n - U.fxN, G.log.length); U.fxN = n; if (!k) return;
+  for (const [type, a] of G.log.slice(-k)) {
+    const s = G.players[a && a.p]?.card?.settings; if (!s) continue;
+    if ((type === 'boughtTurn' || type === 'boughtOff') && s.fxBuy) playFx(s.fxBuy);
+    if (type === 'wonRound' && s.fxWin) playFx(s.fxWin);
+  }
+}
+
+// ---------- sign-in ----------
+async function initAuth() {
+  if (!onlineOn()) return;
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('ref')) lsSet('frosk-ref', qs.get('ref').slice(0, 16));
+  if (qs.get('pond')) lsSet('frosk-pond', qs.get('pond').slice(0, 16));
+  const c = await sb().catch(() => null); if (!c) return;
+  if (qs.get('token_hash')) await c.auth.verifyOtp({ token_hash: qs.get('token_hash'), type: qs.get('type') || 'magiclink' }).catch(() => {});
+  if (qs.toString()) history.replaceState(null, '', location.pathname + location.hash);
+  c.auth.onAuthStateChange((ev, session) => {
+    if (session && (!U.me || U.me.id !== session.user.id)) setTimeout(loadMe, 0);
+    if (ev === 'SIGNED_OUT') { U.me = null; renderAcct(); }
+  });
+  renderAcct();
+}
+async function loadMe() {
+  try { U.me = await rpc('my_summary'); } catch (e) { U.me = null; }
+  if (!U.me) {
+    const c = await sb(); const { data } = await c.auth.getSession();
+    if (data && data.session) return openPanel('name');
+    return renderAcct();
+  }
+  afterSignIn();
+}
+function afterSignIn() {
+  renderAcct();
+  if (U.me && $('onName') && !$('onName').value) $('onName').value = U.me.name.slice(0, 14);
+  const code = ls('frosk-pond');
+  if (code) { lsSet('frosk-pond', null); rpc('join_pond', { p_code: code }).then(d => { U.pond = d; openPanel('pond'); startPondWatch(d.id); }).catch(e => toast(errText(e))); }
+}
+async function refreshMe() { if (!U.me) return; try { U.me = await rpc('my_summary'); } catch (e) {} renderAcct(); }
+function renderAcct() {
+  const el = $('acct'); if (!el) return;
+  el.classList.toggle('hidden', !onlineOn()); if (!onlineOn()) return;
+  if (!U.me) { el.innerHTML = `<p>${esc(t('acctPitch'))}</p><div class="opts"><button class="btn pri" data-act="signin">${t('signIn')}</button></div>`; return; }
+  el.innerHTML = `<div class="who"><b>${esc(U.me.name)}</b>${badges(U.me.tier, legendOf(U.me))}<span class="lotus">${LOTUS_SVG}${fmt(U.me.balance)} Lotus</span></div>${statusLine()}<div class="opts"><button class="btn" data-act="ponds">${t('ponds')}</button><button class="btn" data-act="shop">${t('shop')}</button><button class="btn" data-act="stats">${t('stats')}</button><button class="btn" data-act="invite">${t('inviteFriend')}</button><button class="btn" data-act="signout">${t('signOut')}</button></div>`;
+}
+
+// ---------- panels (ponds, shop, stats, sign-in) ----------
+function openPanel(kind) { U.panel = kind; U.confirm = null; $('ov').classList.remove('hidden'); drawPanel(); }
+function closePanel() { U.panel = null; $('ov').classList.add('hidden'); stopPondWatch(); }
+function drawPanel() { if (!U.panel) return; $('box').innerHTML = panelHTML(U.panel) + `<div class="acts"><button class="btn" data-act="closePanel">${t('close')}</button></div>`; }
+const itemName = id => TX[U.lang].items[id] || id;
+function priceOf(id) { return (U.me && U.me.prices && U.me.prices[id]) || 0; }
+const owns = id => id === 'default' || !!(U.me && U.me.owned && U.me.owned.includes(id));
+function shopButtons(id, slot) {
+  const set = (U.me && U.me.settings) || {}, eq = (set[slot] || 'default') === id;
+  if (owns(id)) return eq ? `<span class="tag">${t('equipped')}</span>` : `<button class="btn sm" data-act="equip" data-slot="${slot}" data-item="${id}">${t('equip')}</button>`;
+  const p = priceOf(id), conf = U.confirm === id;
+  return `<button class="btn sm ${conf ? 'hot' : 'pri'}" data-act="buyItem" data-item="${id}" ${U.me.balance < p ? 'disabled' : ''}>${conf ? t('confirmBuy', { n: fmt(p) }) : `${LOTUS_SVG}${fmt(p)}`}</button>`;
+}
+function panelHTML(k) {
+  const me = U.me;
+  if (k === 'signin') return U.sent
+    ? `<h2>${t('signIn')}</h2><p>${esc(t('checkMail', { e: U.sent }))}</p>`
+    : `<h2>${t('signIn')}</h2><p>${esc(t('signinHint'))}</p><div class="row"><input id="emailIn" type="email" autocomplete="email" placeholder="${t('email')}"></div><div class="opts"><button class="btn pri" data-act="sendLink">${t('sendLink')}</button></div>`;
+  if (k === 'name') return `<h2>${t('nameT')}</h2><p>${esc(t('nameHint'))}</p><div class="row"><input id="nameIn" maxlength="20" autocomplete="nickname" value="${esc(ls('frosk-name') || '')}"></div><div class="opts"><button class="btn pri" data-act="saveName">${t('save')}</button></div>`;
+  if (k === 'ponds') {
+    const list = (U.ponds || []).map(p => `<li><b>${esc(p.name)}</b><span class="tag">${t('role_' + p.role)}</span><span class="dim">${t('membersN', { n: p.members })}</span><button class="btn sm pri" data-act="openPond" data-id="${p.id}">${t('open')}</button></li>`).join('');
+    return `<h2>${t('pondsT')}</h2><p class="hint">${esc(t('pondsHint'))}</p><ul class="plist">${list || `<li class="dim">${t('noPonds')}</li>`}</ul>
+      <h3>${t('createPond')}</h3><div class="row"><input id="pondNameIn" maxlength="40" placeholder="${t('pondName')}"><button class="btn pri" data-act="createPond">${t('createBtn')}</button></div>
+      <h3>${t('joinPond')}</h3><div class="row"><input id="pondCodeIn" maxlength="200" placeholder="${t('inviteCodePh')}"><button class="btn" data-act="joinPondCode">${t('join')}</button></div>`;
+  }
+  if (k === 'pond') {
+    const P = U.pond; if (!P) return '';
+    const owner = P.role === 'owner', admin = owner || P.role === 'admin';
+    const mem = (P.members || []).map(m => `<li><b>${esc(m.name)}</b>${badges(m.tier, m.legend)}<span class="tag">${t('role_' + m.role)}</span>${owner && m.role !== 'owner' ? `<button class="btn sm" data-act="setRole" data-u="${m.id}" data-r="${m.role === 'admin' ? 'member' : 'admin'}">${t(m.role === 'admin' ? 'makeMember' : 'makeAdmin')}</button>` : ''}${(owner && m.role !== 'owner') || (P.role === 'admin' && m.role === 'member') ? `<button class="x" data-act="removeMember" data-u="${m.id}" aria-label="${t('remove')}">✕</button>` : ''}</li>`).join('');
+    const board = (P.board || []).map((b, i) => `<tr><td>${i + 1}. ${esc(b.name)}</td><td>${b.wins}</td><td>${b.games}</td></tr>`).join('');
+    const wk = P.week_games || 0, lively = wk >= 10, thriving = wk >= 25;
+    return `<h2>${esc(P.name)}</h2>
+      ${owner ? `<div class="row"><input id="pondRenameIn" maxlength="40" value="${esc(P.name)}"><button class="btn" data-act="renamePond">${t('rename')}</button></div>` : ''}
+      ${admin && P.invite_code ? `<p class="hint">${t('inviteLink')}</p><p class="link">${esc(pondLink(P.invite_code))}</p><div class="opts"><button class="btn" data-act="copyInvite">${t('copyInvite')}</button><button class="btn" data-act="newInvite">${t('newLink')}</button></div>` : ''}
+      <h3>${t('openTables')}</h3><div id="pondTables">${pondTablesHTML()}</div>
+      <div class="opts"><button class="btn pri" data-act="pondTable">${t('openTable')}</button></div>
+      <p class="hint">${esc(t('weekGames', { n: wk }))} ${thriving ? '· Thriving' : lively ? '· Lively' : ''}</p>
+      <h3>${t('members')} (${(P.members || []).length})</h3><ul class="plist">${mem}</ul>
+      <h3>${t('board')}</h3><div class="tw"><table><thead><tr><th>${t('player')}</th><th>${t('winsH')}</th><th>${t('gamesH')}</th></tr></thead><tbody>${board || `<tr><td colspan="3" class="dim">${t('noGamesYet')}</td></tr>`}</tbody></table></div>
+      <div class="opts"><button class="btn" data-act="backPonds">${t('allPonds')}</button><button class="btn hot" data-act="leavePond">${t('leavePond')}</button></div>`;
+  }
+  if (k === 'shop') {
+    const s = (me && me.settings) || {};
+    const backRow = id => `<div class="item"><div class="prev back">${backSVG(BACKS[id] || backCfgFrom({ back: 'back-custom', backCustom: s.backCustom || {} }))}</div><div><b>${esc(itemName(id))}</b><div>${shopButtons(id, 'back')}</div></div></div>`;
+    const fxRow = (id, slot) => `<div class="item"><div><b>${esc(itemName(id))}</b><div><button class="btn sm" data-act="fxPreview" data-fx="${id}">${t('preview')}</button> ${shopButtons(id, slot)}</div></div></div>`;
+    const tableRow = id => { const c = id === 'table-custom' ? tableCfgFrom({ table: id, tableCustom: s.tableCustom || {} }) : TABLES[id]; return `<div class="item"><div class="prev tbl ${c && c.pond ? 'pondstyle' : ''}" style="background:${c ? `radial-gradient(ellipse at 40% 50%, ${c.felt}, ${c.bg})` : 'radial-gradient(ellipse at 40% 50%, #1f4a38, #163b2d)'}"></div><div><b>${esc(itemName(id))}</b><div>${shopButtons(id, 'table')}</div></div></div>`; };
+    const cb = s.backCustom || {}, tc = s.tableCustom || {};
+    const backEditor = owns('back-custom') ? `<div class="editor"><h4>${t('customBack')}</h4>
+      <div class="sw">${BACK_COLORS.map(c => `<button class="swb ${cb.bg === c ? 'on' : ''}" style="background:${c}" data-act="cbSet" data-k="bg" data-v="${c}" aria-label="${c}"></button>`).join('')}</div>
+      <div class="row">${['eyes', 'frog', 'star', 'none'].map(m => `<button class="btn sm ${(cb.med || 'eyes') === m ? 'pri' : ''}" data-act="cbSet" data-k="med" data-v="${m}">${t('med_' + m)}</button>`).join('')}</div>
+      <div class="row">${Object.keys(FONTS).map(f => `<button class="btn sm ${(cb.font || 'bodoni') === f ? 'pri' : ''}" data-act="cbSet" data-k="font" data-v="${f}" style="font-family:${FONTS[f]}">Aa</button>`).join('')}</div>
+      <div class="row"><input id="cbText" maxlength="12" placeholder="${t('backText')}" value="${esc(cb.text || '')}"><button class="btn pri" data-act="saveCustomBack">${t('saveDesign')}</button></div></div>` : '';
+    const tableEditor = owns('table-custom') ? `<div class="editor"><h4>${t('customTable')}</h4>
+      <div class="sw">${TABLE_COLORS.map(c => `<button class="swb ${tc.felt === c ? 'on' : ''}" style="background:${c}" data-act="tcSet" data-k="felt" data-v="${c}" aria-label="${c}"></button>`).join('')}</div>
+      <div class="row">${['table', 'pond'].map(m => `<button class="btn sm ${(tc.style || 'table') === m ? 'pri' : ''}" data-act="tcSet" data-k="style" data-v="${m}">${t('style_' + m)}</button>`).join('')}</div>
+      <div class="row"><input id="tcText" maxlength="24" placeholder="${t('tableText')}" value="${esc(tc.text || '')}"><button class="btn pri" data-act="saveCustomTable">${t('saveDesign')}</button></div></div>` : '';
+    return `<h2>${t('shopT')}</h2><p class="lotus big">${LOTUS_SVG}${fmt(me.balance)} Lotus</p>
+      <h3>${t('backs')}</h3><div class="shop">${['default', 'back-sapphire', 'back-oxblood', 'back-amber', 'back-midnight', 'back-ivory', 'back-custom'].map(backRow).join('')}</div>${backEditor}
+      <h3>${t('effectsBuy')}</h3><div class="shop">${fxRow('default', 'fxBuy')}${fxRow('fx-buy-flies', 'fxBuy')}${fxRow('fx-buy-ripple', 'fxBuy')}</div>
+      <h3>${t('effectsWin')}</h3><div class="shop">${fxRow('default', 'fxWin')}${fxRow('fx-win-rain', 'fxWin')}${fxRow('fx-win-fireworks', 'fxWin')}</div>
+      <h3>${t('tables')}</h3><div class="shop">${['default', 'table-emerald', 'table-midnight', 'table-pond', 'table-custom'].map(tableRow).join('')}</div>${tableEditor}
+      <p class="hint">${esc(t('shopNote'))}</p>`;
+  }
+  if (k === 'stats') {
+    const S = U.statsData || { basic: {} }, b = S.basic || {};
+    const tile = (label, v) => `<div class="stat"><span>${esc(label)}</span><b>${esc(String(v ?? 0))}</b></div>`;
+    let h = `<h2>${t('statsT')}</h2><div class="stats">${tile(t('st_games'), b.games)}${tile(t('st_wins'), b.wins)}${tile(t('st_rate'), (b.win_rate || 0) + '%')}</div>`;
+    if (!S.unlocked) return h + `<h3>${t('advStats')}</h3><p class="hint">${esc(t('lockedHint'))}</p><div class="opts"><button class="btn ${U.confirm === 'stats' ? 'hot' : 'pri'}" data-act="buyItem" data-item="stats" ${U.me.balance < priceOf('stats') ? 'disabled' : ''}>${U.confirm === 'stats' ? t('confirmBuy', { n: fmt(priceOf('stats')) }) : `${LOTUS_SVG}${t('unlockStats', { n: fmt(priceOf('stats')) })}`}</button></div>`;
+    const a = S.advanced || {};
+    h += `<h3>${t('advStats')}</h3><div class="stats">${tile(t('st_roundsWon'), a.rounds_won)}${tile(t('st_avg'), a.avg_score)}${tile(t('st_best'), a.best_score)}${tile(t('st_mimics'), a.mimics_used)}${tile(t('st_chipsKept'), a.chips_kept)}${tile(t('st_chipsBought'), a.chips_bought)}${tile(t('st_buysOn'), a.buys_on)}${tile(t('st_buysOff'), a.buys_off)}${tile(t('st_streak'), a.longest_streak)}${tile(t('st_favPond'), a.favorite_pond || '—')}</div>`;
+    const rv = (a.rivals || []).map(r => `<tr><td>${esc(r.name)}</td><td>${r.games}</td><td>${r.wins}</td><td>${r.losses}</td></tr>`).join('');
+    return h + `<h3>${t('rivals')}</h3><div class="tw"><table><thead><tr><th>${t('player')}</th><th>${t('gamesH')}</th><th>${t('st_youWon')}</th><th>${t('st_theyWon')}</th></tr></thead><tbody>${rv || `<tr><td colspan="4" class="dim">${t('noGamesYet')}</td></tr>`}</tbody></table></div>`;
+  }
+  return '';
+}
+const pondLink = code => location.origin + location.pathname + '?pond=' + encodeURIComponent(code);
+const refLink = () => location.origin + location.pathname + '?ref=' + encodeURIComponent(U.me.ref_code);
+
+// ---------- pond tables: hosts advertise, members watch ----------
+let pondWatch = null, pondAd = null;
+function pondTablesHTML() {
+  const ts = (pondWatch && pondWatch.tables) || [];
+  return ts.length ? `<ul class="plist">${ts.map(x => `<li><b>${esc(x.host || '')}</b><span class="dim">${t('seatsN', { n: x.n || 1 })}</span><button class="btn sm pri" data-act="joinPondTable" data-code="${esc(x.code)}">${t('join')}</button></li>`).join('')}</ul>` : `<p class="dim">${t('noTables')}</p>`;
+}
+async function startPondWatch(id) {
+  stopPondWatch();
+  const c = await sb(); const ch = c.channel('pond-' + id);
+  pondWatch = { ch, id, tables: [] };
+  ch.on('presence', { event: 'sync' }, () => {
+    pondWatch.tables = Object.values(ch.presenceState()).flat().filter(x => x && x.code && x.open);
+    const el = $('pondTables'); if (el && U.panel === 'pond') el.innerHTML = pondTablesHTML();
+  });
+  ch.subscribe();
+}
+function stopPondWatch() { if (pondWatch) { try { SB.removeChannel(pondWatch.ch); } catch (e) {} pondWatch = null; } }
+async function advertise(pondId) {
+  const c = await sb(); const ch = c.channel('pond-' + pondId, { config: { presence: { key: CID } } });
+  pondAd = { ch, pondId };
+  ch.subscribe(st => { if (st === 'SUBSCRIBED') updateAd(); });
+}
+function updateAd() { if (pondAd && U.lobby) pondAd.ch.track({ code: U.lobby.code, host: (U.me && U.me.name) || '', n: U.lobby.list.length, open: !U.lobby.started && !U.G }).catch(() => {}); }
+function stopAd() { if (pondAd) { try { SB.removeChannel(pondAd.ch); } catch (e) {} pondAd = null; } }
+
+// ---------- rated games: start, join, verify ----------
+async function beginGame(players, pond) {
+  let meta = null;
+  if (U.me && onlineOn() && players.some(p => p.uid)) {
+    meta = await rpc('start_game', { p_pond: pond || null, p_setup: { players: players.map(p => ({ name: p.name, ai: !!p.ai, uid: p.uid || null })) } }).catch(() => null);
+  }
+  startGame(players, meta, pond);
+}
+async function attachCards(G) {
+  const ids = G.players.map(p => p.uid).filter(Boolean);
+  if (ids.length && U.me) {
+    const cards = await rpc('player_cards', { p_ids: ids }).catch(() => []);
+    for (const c of cards || []) G.players.forEach(p => { if (p.uid === c.id) p.card = { tier: c.tier, legend: c.legend, settings: c.settings || {} }; });
+  }
+  const hs = (G.players[G.hostSeat] && G.players[G.hostSeat].card && G.players[G.hostSeat].card.settings) || {};
+  G.backCfg = backCfgFrom(hs); G.tableCfg = tableCfgFrom(hs);
+  if (U.G === G) render();
+}
+async function joinRated(G, seat) {
+  if (!G.gameId || !U.me || G.players[seat]?.uid !== U.me.id || U.joinedGame === G.gameId) return;
+  U.joinedGame = G.gameId;
+  await rpc('join_game', { p_game: G.gameId, p_seat: seat }).catch(() => { U.joinedGame = null; });
+}
+async function submitResult(G) {
+  if (!G.gameId || !G.acts || U.submitted === G.gameId) return null;
+  U.submitted = G.gameId;
+  try {
+    const c = await sb(); const { data } = await c.auth.getSession(); if (!data || !data.session) return null;
+    const r = await fetch(ONLINE.url + '/functions/v1/verify-game', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + data.session.access_token, apikey: ONLINE.key }, body: JSON.stringify({ game_id: G.gameId, acts: G.acts }) });
+    const j = await r.json().catch(() => ({}));
+    return r.ok ? (j.awards || {}) : null;
+  } catch (e) { return null; }
+}
+function showAwards(aw) {
+  if (!aw || !U.me) return;
+  const n = aw[U.me.id] || 0, el = $('awardsLine');
+  const msg = n > 0 ? t('earned', { n: fmt(n) }) : t('earnedNone');
+  if (el) el.innerHTML = LOTUS_SVG + esc(msg); else toast(msg);
+  refreshMe();
+}
+
+// ---------- panel actions ----------
+async function socialAct(a, d) {
+  try {
+    if (a === 'closePanel') return closePanel();
+    if (a === 'signin') { U.sent = null; return openPanel('signin'); }
+    if (a === 'sendLink') {
+      const email = ($('emailIn').value || '').trim(); if (!/^\S+@\S+\.\S+$/.test(email)) return toast(TX[U.lang].x.badEmail);
+      const c = await sb(); const { error } = await c.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
+      if (error) return toast(errText(error));
+      U.sent = email; return drawPanel();
+    }
+    if (a === 'saveName') {
+      const n = ($('nameIn').value || '').trim(); if (n.length < 2 || !isClean(n)) return toast(TX[U.lang].x.badName);
+      U.me = await rpc('ensure_profile', { p_name: n, p_ref: ls('frosk-ref') }); lsSet('frosk-ref', null); lsSet('frosk-name', n.slice(0, 14));
+      closePanel(); return afterSignIn();
+    }
+    if (a === 'signout') { const c = await sb(); await c.auth.signOut(); U.me = null; return renderAcct(); }
+    if (a === 'invite') { try { await navigator.clipboard.writeText(refLink()); toast(t('inviteCopied')); } catch (e) { toast(refLink()); } return; }
+    if (a === 'ponds' || a === 'backPonds') { stopPondWatch(); U.ponds = await rpc('my_ponds'); return openPanel('ponds'); }
+    if (a === 'createPond') {
+      const n = ($('pondNameIn').value || '').trim(); if (n.length < 2 || !isClean(n)) return toast(TX[U.lang].x.badName);
+      U.pond = await rpc('create_pond', { p_name: n }); openPanel('pond'); return startPondWatch(U.pond.id);
+    }
+    if (a === 'joinPondCode') {
+      let v = ($('pondCodeIn').value || '').trim(); const m = v.match(/[?&]pond=([^&#\s]+)/); if (m) v = decodeURIComponent(m[1]);
+      U.pond = await rpc('join_pond', { p_code: v }); openPanel('pond'); return startPondWatch(U.pond.id);
+    }
+    if (a === 'openPond') { U.pond = await rpc('pond_detail', { p_pond: d.id }); openPanel('pond'); return startPondWatch(d.id); }
+    if (a === 'renamePond') { const n = ($('pondRenameIn').value || '').trim(); if (n.length < 2 || !isClean(n)) return toast(TX[U.lang].x.badName); U.pond = await rpc('rename_pond', { p_pond: U.pond.id, p_name: n }); return drawPanel(); }
+    if (a === 'newInvite') { U.pond = await rpc('new_invite_code', { p_pond: U.pond.id }); return drawPanel(); }
+    if (a === 'copyInvite') { try { await navigator.clipboard.writeText(pondLink(U.pond.invite_code)); toast(t('copied')); } catch (e) {} return; }
+    if (a === 'setRole') { U.pond = await rpc('set_member_role', { p_pond: U.pond.id, p_user: d.u, p_role: d.r }); return drawPanel(); }
+    if (a === 'removeMember') { U.pond = await rpc('remove_member', { p_pond: U.pond.id, p_user: d.u }); return drawPanel(); }
+    if (a === 'leavePond') {
+      if (U.confirm !== 'leave') { U.confirm = 'leave'; return toast(t('confirmLeave')); }
+      stopPondWatch(); U.ponds = await rpc('leave_pond', { p_pond: U.pond.id }); U.pond = null; return openPanel('ponds');
+    }
+    if (a === 'pondTable') { const id = U.pond.id, name = U.pond.name; closePanel(); return createTable(id, name); }
+    if (a === 'joinPondTable') { closePanel(); return joinTable(d.code); }
+    if (a === 'shop') { await refreshMe(); return openPanel('shop'); }
+    if (a === 'buyItem') {
+      if (U.confirm !== d.item) { U.confirm = d.item; return drawPanel(); }
+      U.confirm = null; U.me = await rpc('buy_item', { p_item: d.item }); renderAcct(); toast(t('bought', { s: itemName(d.item) }));
+      if (d.item === 'stats') U.statsData = await rpc('my_stats');
+      return drawPanel();
+    }
+    if (a === 'equip') { const s = { ...(U.me.settings || {}) }; s[d.slot] = d.item; U.me = await rpc('save_settings', { p_settings: s }); return drawPanel(); }
+    if (a === 'fxPreview') { closeAndPeek(d.fx); return; }
+    if (a === 'cbSet' || a === 'tcSet') {
+      const key = a === 'cbSet' ? 'backCustom' : 'tableCustom', s = { ...(U.me.settings || {}) };
+      s[key] = { ...(s[key] || {}), [d.k]: d.v }; U.me.settings = s; return drawPanel(); // saved with the Save button
+    }
+    if (a === 'saveCustomBack' || a === 'saveCustomTable') {
+      const back = a === 'saveCustomBack', inp = $(back ? 'cbText' : 'tcText'), txt = (inp.value || '').trim();
+      if (!isClean(txt)) return toast(TX[U.lang].x.badName);
+      const s = { ...(U.me.settings || {}) }, key = back ? 'backCustom' : 'tableCustom';
+      s[key] = { ...(s[key] || {}), text: txt }; s[back ? 'back' : 'table'] = back ? 'back-custom' : 'table-custom';
+      U.me = await rpc('save_settings', { p_settings: s }); toast(t('saved')); return drawPanel();
+    }
+    if (a === 'stats') { U.statsData = await rpc('my_stats'); return openPanel('stats'); }
+    if (a === 'buyChip') {
+      const G = U.G, p = U.viewer;
+      const y = await modal(`<h2>${t('buyChipT')}</h2><p>${esc(t('chipConfirm'))}</p>`, [{ label: t('no'), val: false }, { label: t('buyChip'), val: true, cls: 'pri' }]);
+      if (!y || !U.G || U.G !== G && U.net?.role !== 'guest') return;
+      U.me = await rpc('buy_chip', { p_game: U.G.gameId }); renderAcct();
+      return move({ k: 'chip' });
+    }
+  } catch (e) { toast(errText(e)); }
+}
+function closeAndPeek(fx) { const panel = U.panel; $('ov').classList.add('hidden'); playFx(fx); setTimeout(() => { if (U.panel === panel) $('ov').classList.remove('hidden'); }, 1900); }
+const SOCIAL_ACTS = new Set(['closePanel', 'signin', 'sendLink', 'saveName', 'signout', 'invite', 'ponds', 'backPonds', 'createPond', 'joinPondCode', 'openPond', 'renamePond', 'newInvite', 'copyInvite', 'setRole', 'removeMember', 'leavePond', 'pondTable', 'joinPondTable', 'shop', 'buyItem', 'equip', 'fxPreview', 'cbSet', 'tcSet', 'saveCustomBack', 'saveCustomTable', 'stats', 'buyChip']);
+
 // Double-tap: a second tap on the same card within 400 ms
 let lastTap = { k: '', at: 0 };
 document.addEventListener('click', e => {
@@ -1047,6 +1589,7 @@ function boot(d) {
   document.documentElement.lang = U.lang;
   renderSetup();
   try { $('onName').value = localStorage.getItem('frosk-name') || ''; } catch (e) {}
+  initAuth();
   // keep-awake: one tiny read each time the game opens, so the free Supabase project doesn't pause
   if (onlineOn()) fetch(ONLINE.url + '/rest/v1/heartbeat?select=id', { headers: { apikey: ONLINE.key } }).catch(() => {});
   const h = (location.hash || '').slice(1).toUpperCase();
